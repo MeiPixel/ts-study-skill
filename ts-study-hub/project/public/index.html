@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TS-Study-Hub | 智能学习系统</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown-dark.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --border-color: #30363d;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --accent-blue: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-orange: #d29922;
+            --accent-red: #f85149;
+            --accent-purple: #a371f7;
+            --accent-yellow: #e3b341;
+            --divider-color: #1f6feb;
+        }
+
+        /* 亮色主题 */
+        :root.light-theme {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f6f8fa;
+            --bg-tertiary: #eaeef2;
+            --border-color: #d0d7de;
+            --text-primary: #24292f;
+            --text-secondary: #57606a;
+            --divider-color: #0969da;
+        }
+
+        /* 主题切换按钮 */
+        .theme-toggle {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            z-index: 1000;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-blue);
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .theme-toggle i {
+            font-size: 18px;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        #main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        #left-pane {
+            width: 50%;
+            min-width: 30%;
+            max-width: 70%;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+        }
+
+        .pane-tabs {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pane-tab {
+            flex: 1;
+            padding: 12px 16px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            opacity: 0.7;
+            transition: all 0.2s ease;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .pane-tab:hover { opacity: 0.9; background: rgba(255,255,255,0.05); }
+        .pane-tab.active {
+            border-bottom: 2px solid var(--accent-blue);
+            color: var(--text-primary);
+            opacity: 1;
+            background: var(--bg-primary);
+        }
+        .pane-tab i { margin-right: 6px; }
+
+        .pane-content {
+            flex: 1;
+            overflow-y: auto;
+            display: none;
+            padding: 20px;
+        }
+        .pane-content.active { display: block; }
+        .pane-content::-webkit-scrollbar { width: 8px; }
+        .pane-content::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        .pane-content::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+
+        #divider {
+            width: 4px;
+            background: var(--divider-color);
+            cursor: col-resize;
+            position: relative;
+            flex-shrink: 0;
+            transition: background 0.2s;
+            z-index: 100;
+        }
+
+        #divider:hover, #divider.dragging { background: var(--accent-blue); width: 6px; }
+
+        #divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 40px;
+            background: var(--divider-color);
+            border-radius: 4px;
+        }
+
+        #divider:hover::after, #divider.dragging::after { background: var(--accent-blue); }
+
+        #right-pane {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 30%;
+            background: var(--bg-primary);
+        }
+
+        .markdown-body {
+            background: transparent;
+            color: var(--text-primary);
+            padding: 0;
+            font-size: 14px;
+        }
+
+        .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+            color: var(--text-primary);
+            border-bottom-color: var(--border-color);
+            margin-top: 24px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+        }
+
+        .markdown-body h1:first-child { margin-top: 0; }
+
+        .markdown-body code {
+            background: var(--bg-tertiary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 85%;
+        }
+
+        .markdown-body pre {
+            background: var(--bg-tertiary);
+            border-radius: 6px;
+            padding: 16px;
+            overflow: auto;
+            margin: 16px 0;
+        }
+
+        .markdown-body pre code {
+            background: transparent;
+            padding: 0;
+        }
+
+        .markdown-body blockquote {
+            border-left-color: var(--accent-blue);
+            color: var(--text-secondary);
+            padding: 0 16px;
+            margin: 16px 0;
+        }
+
+        .progress-header {
+            background: linear-gradient(135deg, var(--bg-tertiary), rgba(88, 166, 255, 0.1));
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-title span:first-child { font-weight: 600; }
+
+        #p-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .progress-bar-bg {
+            height: 10px;
+            background: var(--bg-primary);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-green), #56d364);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .module-title {
+            color: var(--accent-blue);
+            font-size: 13px;
+            font-weight: 600;
+            margin: 16px 0 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .topic-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .topic-item:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--border-color);
+        }
+
+        .topic-item.active {
+            background: rgba(88, 166, 255, 0.1);
+            border-color: var(--accent-blue);
+        }
+
+        .topic-item.done { opacity: 0.5; }
+        .topic-item.done .topic-item-title { text-decoration: line-through; }
+
+        .topic-item.note { background: rgba(227, 179, 65, 0.1); }
+
+        .topic-status-icon {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topic-item.pending .topic-status-icon { color: var(--text-secondary); }
+        .topic-item.done .topic-status-icon { color: var(--accent-green); }
+        .topic-item.note .topic-status-icon { color: var(--accent-yellow); }
+
+        .topic-item-title { flex: 1; font-size: 14px; }
+
+        .topic-status-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+        }
+
+        .topic-item.pending .topic-status-badge {
+            background: var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .topic-item.done .topic-status-badge {
+            background: var(--accent-green);
+            color: #fff;
+        }
+
+        .topic-item.note .topic-status-badge {
+            background: var(--accent-yellow);
+            color: #000;
+        }
+
+        .state-legend {
+            display: flex;
+            gap: 16px;
+            padding: 12px 16px;
+            background: var(--bg-tertiary);
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-icon {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .legend-item.pending .legend-icon { background: var(--text-secondary); }
+        .legend-item.done .legend-icon { background: var(--accent-green); }
+        .legend-item.note .legend-icon { background: var(--accent-yellow); }
+
+        .legend-text { color: var(--text-secondary); }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 16px;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .toolbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-badge {
+            background: #3178c6;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        #status {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #status.synced { color: var(--accent-green); }
+        #status.typing { color: var(--accent-orange); }
+        #status.error { color: var(--accent-red); }
+        #status.compiling { color: var(--accent-blue); }
+
+        .toolbar-right { display: flex; gap: 8px; }
+
+        .toolbar-btn {
+            background: var(--accent-blue);
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .toolbar-btn:hover { background: #79c0ff; }
+
+        .right-tabs {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .right-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            opacity: 0.7;
+            transition: all 0.2s;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .right-tab:hover { opacity: 0.9; background: rgba(255,255,255,0.05); }
+
+        .right-tab.active {
+            border-bottom: 2px solid var(--accent-green);
+            color: var(--text-primary);
+            opacity: 1;
+        }
+
+        .right-panel {
+            flex: 1;
+            display: none;
+            flex-direction: column;
+        }
+
+        .right-panel.active { display: flex; }
+
+        #editor-container { flex: 1; }
+
+        #preview-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-primary);
+        }
+
+        .preview-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 16px;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .preview-tabs { display: flex; gap: 4px; }
+
+        .preview-tab {
+            padding: 6px 12px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+            cursor: pointer;
+            font-size: 12px;
+            opacity: 0.7;
+            transition: all 0.2s;
+            color: var(--text-secondary);
+        }
+
+        .preview-tab:hover { opacity: 0.9; }
+        .preview-tab.active {
+            background: var(--bg-tertiary);
+            opacity: 1;
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+        }
+
+        .preview-content {
+            flex: 1;
+            display: none;
+            overflow: auto;
+            padding: 16px;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .preview-content.active { display: block; }
+        .preview-content::-webkit-scrollbar { width: 8px; }
+        .preview-content::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        .preview-content::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+
+        .output-line { padding: 2px 0; }
+        .output-line.log { color: var(--text-primary); }
+        .output-line.info { color: var(--accent-blue); }
+        .output-line.error { color: var(--accent-red); }
+        .output-line.success { color: var(--accent-green); }
+
+        .compiled-code { color: #a5d6ff; white-space: pre-wrap; word-wrap: break-word; }
+
+        .error-item {
+            padding: 8px;
+            margin: 4px 0;
+            background: rgba(248, 81, 73, 0.1);
+            border-left: 3px solid var(--accent-red);
+            border-radius: 4px;
+        }
+
+        .error-file { color: var(--accent-orange); font-weight: 600; }
+
+        .statusbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 12px;
+            background: #0d1117;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.hidden { display: none; }
+
+        .welcome-modal {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 520px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+
+        .welcome-modal h2 {
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+            font-size: 28px;
+        }
+
+        .welcome-modal p {
+            margin-bottom: 12px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .welcome-steps {
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+        }
+
+        .welcome-steps ol { padding-left: 20px; }
+        .welcome-steps li { margin-bottom: 12px; line-height: 1.6; }
+        .welcome-steps code {
+            background: rgba(88, 166, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--accent-blue);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .welcome-btn {
+            margin-top: 24px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--accent-blue), #79c0ff);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .welcome-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(88, 166, 255, 0.3);
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 40px;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .empty-state p {
+            max-width: 400px;
+            line-height: 1.7;
+        }
+
+        /* 练习题目面板 */
+        .exercise-panel {
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px;
+        }
+
+        .exercise-panel.hidden { display: none; }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .exercise-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exercise-title i { color: var(--accent-orange); }
+
+        .hints-btn {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hints-btn:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .exercise-description {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .exercise-expected {
+            font-size: 12px;
+            color: var(--accent-green);
+            background: rgba(63, 185, 80, 0.1);
+            padding: 8px 12px;
+            border-radius: 4px;
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .hints-panel {
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--bg-primary);
+            border-radius: 6px;
+            border: 1px solid var(--accent-yellow);
+            display: none;
+        }
+
+        .hints-panel.show { display: block; }
+
+        .hint-item {
+            padding: 8px 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hint-item:last-child {
+            border-bottom: none;
+        }
+
+        .hint-number {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-yellow);
+            color: #000;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        /* AI 加载动画 */
+        .ai-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 40px;
+        }
+
+        .ai-loading i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .ai-loading h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .ai-loading p {
+            max-width: 400px;
+            line-height: 1.7;
+        }
+
+        .ai-loading-dots::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 主题切换按钮 -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <i class="fas fa-moon" id="theme-icon"></i>
+    </button>
+
+    <div class="modal-overlay" id="welcome-modal">
+        <div class="welcome-modal">
+            <h2>🎓 欢迎使用 TS-Study-Hub</h2>
+            <p>这是一个智能的 TypeScript 学习系统，配合 AI 导师使用。</p>
+            <div class="welcome-steps">
+                <strong>📋 使用流程：</strong>
+                <ol>
+                    <li>在终端告诉 AI 你的学习需求</li>
+                    <li>AI 会为你定制学习大纲并确认</li>
+                    <li>左侧查看 <strong>学习资料</strong> 和 <strong>进度</strong></li>
+                    <li>右侧编写代码，点击 <strong>运行</strong> 查看结果</li>
+                    <li>完成后告诉 AI <code>检查代码</code></li>
+                </ol>
+            </div>
+            <p><strong>💡 提示：</strong>拖动中间的分割线可以调整左右面板宽度</p>
+            <button class="welcome-btn" onclick="closeWelcome()">我了解了</button>
+        </div>
+    </div>
+
+    <div id="main-container">
+        <div id="left-pane">
+            <div class="pane-tabs">
+                <div class="pane-tab active" onclick="switchLeftPane('materials')">
+                    <i class="fas fa-book-open"></i>学习资料
+                </div>
+                <div class="pane-tab" onclick="switchLeftPane('progress')">
+                    <i class="fas fa-chart-line"></i>学习进度
+                </div>
+            </div>
+
+            <div id="pane-materials" class="pane-content active">
+                <div id="materials-content">
+                    <div class="empty-state">
+                        <i class="fas fa-robot"></i>
+                        <h3>等待 AI 导师...</h3>
+                        <p>请在终端中与 AI 对话，AI 会根据你的需求生成学习大纲并加载学习资料。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pane-progress" class="pane-content">
+                <div class="progress-header">
+                    <div class="progress-title">
+                        <span><i class="fas fa-trophy"></i> 学习进度</span>
+                        <span id="p-text">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="p-fill" class="progress-fill"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span id="p-completed">已完成: 0</span>
+                        <span id="p-total">总计: 0</span>
+                    </div>
+                </div>
+
+                <div class="state-legend">
+                    <div class="legend-item pending">
+                        <div class="legend-icon"></div>
+                        <span class="legend-text">未学习</span>
+                    </div>
+                    <div class="legend-item done">
+                        <div class="legend-icon"></div>
+                        <span class="legend-text">已完成</span>
+                    </div>
+                    <div class="legend-item note">
+                        <div class="legend-icon"></div>
+                        <span class="legend-text">备注</span>
+                    </div>
+                </div>
+
+                <div id="topics-list"></div>
+            </div>
+        </div>
+
+        <div id="divider"></div>
+
+        <div id="right-pane">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <span class="lang-badge">TypeScript</span>
+                    <span class="file-name">solution.ts</span>
+                </div>
+                <div id="status">
+                    <i class="fas fa-circle"></i>
+                    <span>就绪</span>
+                </div>
+                <div class="toolbar-right">
+                    <button class="toolbar-btn" onclick="runCode()">
+                        <i class="fas fa-play"></i>运行
+                    </button>
+                </div>
+            </div>
+
+            <div class="right-tabs">
+                <div class="right-tab active" onclick="switchRightPanel('editor')">
+                    <i class="fas fa-code"></i>代码编辑
+                </div>
+                <div class="right-tab" onclick="switchRightPanel('preview')">
+                    <i class="fas fa-eye"></i>运行预览
+                </div>
+            </div>
+
+            <div id="panel-editor" class="right-panel active">
+                <div id="exercise-panel" class="exercise-panel hidden">
+                    <div class="exercise-header">
+                        <div class="exercise-title">
+                            <i class="fas fa-tasks"></i>
+                            <span id="exercise-title-text">练习题目</span>
+                        </div>
+                        <button class="hints-btn" onclick="toggleHints()">
+                            <i class="fas fa-lightbulb"></i>查看提示
+                        </button>
+                    </div>
+                    <div id="exercise-description" class="exercise-description"></div>
+                    <div id="exercise-expected" class="exercise-expected"></div>
+                    <div id="hints-panel" class="hints-panel"></div>
+                </div>
+                <div id="editor-container"></div>
+            </div>
+
+            <div id="panel-preview" class="right-panel">
+                <div id="preview-container">
+                    <div class="preview-toolbar">
+                        <div class="preview-tabs">
+                            <div class="preview-tab active" onclick="switchPreview('output')">
+                                <i class="fas fa-terminal"></i>输出
+                            </div>
+                            <div class="preview-tab" onclick="switchPreview('compiled')">
+                                <i class="fas fa-file-code"></i>编译后代码
+                            </div>
+                            <div class="preview-tab" onclick="switchPreview('errors')">
+                                <i class="fas fa-exclamation-triangle"></i>错误
+                            </div>
+                        </div>
+                    </div>
+                    <div id="preview-output" class="preview-content active">
+                        <div class="empty-state">
+                            <i class="fas fa-play-circle"></i>
+                            <h3>准备运行</h3>
+                            <p>点击上方 <strong>运行</strong> 按钮或按 Ctrl+Enter 执行代码</p>
+                        </div>
+                    </div>
+                    <div id="preview-compiled" class="preview-content">
+                        <div class="empty-state">
+                            <i class="fas fa-cog"></i>
+                            <h3>等待编译</h3>
+                            <p>运行代码后，这里会显示编译后的 JavaScript 代码</p>
+                        </div>
+                    </div>
+                    <div id="preview-errors" class="preview-content">
+                        <div class="empty-state">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>无错误</h3>
+                            <p>如果有 TypeScript 编译错误，会在这里显示</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="statusbar">
+                <div class="statusbar-left">
+                    <span><i class="fas fa-code-branch"></i> TS-Study-Hub v0.3</span>
+                </div>
+                <div class="statusbar-right">
+                    <span>TypeScript</span>
+                    <span>UTF-8</span>
+                    <span id="cursor-pos">Ln 1, Col 1</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.2/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typescript/5.3.3/typescript.min.js"></script>
+    <script>
+        let editor;
+        let currentTopic = null;
+        let learningOutline = null;
+        let currentTopicId = null;
+        let pollInterval = null;
+
+        function closeWelcome() {
+            document.getElementById('welcome-modal').classList.add('hidden');
+            localStorage.setItem('ts-hub-welcomed', 'true');
+        }
+
+        if (localStorage.getItem('ts-hub-welcomed')) {
+            document.getElementById('welcome-modal').classList.add('hidden');
+        }
+
+        // 主题切换功能
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            const isLight = html.classList.contains('light-theme');
+
+            if (isLight) {
+                html.classList.remove('light-theme');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+                if (editor) monaco.editor.setTheme('vs-dark');
+            } else {
+                html.classList.add('light-theme');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+                if (editor) monaco.editor.setTheme('vs');
+            }
+        }
+
+        // 初始化主题
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const icon = document.getElementById('theme-icon');
+
+            if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
+                document.documentElement.classList.add('light-theme');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+
+        // 页面加载时初始化主题
+        initTheme();
+
+        // 拖动分割线
+        const divider = document.getElementById('divider');
+        const leftPane = document.getElementById('left-pane');
+        let isDragging = false;
+
+        divider.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            divider.classList.add('dragging');
+            document.body.style.cursor = 'col-resize';
+            document.body.style.userSelect = 'none';
+            e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const container = document.getElementById('main-container');
+            const containerRect = container.getBoundingClientRect();
+            const newLeftWidth = ((e.clientX - containerRect.left) / containerRect.width) * 100;
+            const clampedWidth = Math.max(30, Math.min(70, newLeftWidth));
+            leftPane.style.width = clampedWidth + '%';
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (isDragging) {
+                isDragging = false;
+                divider.classList.remove('dragging');
+                document.body.style.cursor = '';
+                document.body.style.userSelect = '';
+            }
+        });
+
+        function switchLeftPane(pane) {
+            document.querySelectorAll('#left-pane .pane-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('#left-pane .pane-content').forEach(c => c.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('pane-' + pane).classList.add('active');
+        }
+
+        function switchRightPanel(panel) {
+            document.querySelectorAll('.right-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.right-panel').forEach(p => p.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('panel-' + panel).classList.add('active');
+        }
+
+        function switchPreview(tab) {
+            document.querySelectorAll('.preview-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.preview-content').forEach(c => c.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('preview-' + tab).classList.add('active');
+        }
+
+        async function fetchAPI(endpoint, options = {}) {
+            try {
+                const response = await fetch(endpoint, {
+                    headers: { 'Content-Type': 'application/json' },
+                    ...options
+                });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return await response.json();
+            } catch (err) {
+                console.error('API Error:', err);
+                return null;
+            }
+        }
+
+        async function loadOutline() {
+            const data = await fetchAPI('/api/outline');
+            if (data && data.modules) {
+                learningOutline = data;
+                renderTopicsList();
+                renderProgress();
+            }
+        }
+
+        // 加载当前应该显示的知识点
+        async function loadCurrentTopic() {
+            const data = await fetchAPI('/api/current-topic-display');
+            if (data && data.topicId) {
+                // 检测到新的知识点，加载它
+                if (data.topicId !== currentTopicId) {
+                    currentTopicId = data.topicId;
+                    await loadTopic(data.topicId);
+                }
+            }
+        }
+
+        async function loadTopic(topicId) {
+            const data = await fetchAPI('/api/current-topic?topicId=' + topicId);
+            if (data) {
+                currentTopic = data;
+                renderMaterials(data);
+
+                // 如果有起始代码，加载到编辑器
+                if (editor && data.exercise && data.exercise.starterCode) {
+                    editor.setValue(data.exercise.starterCode);
+                } else if (editor) {
+                    // 没有起始代码时，清空编辑器或保持默认
+                    const currentCode = editor.getValue();
+                    if (!currentCode || currentCode.trim().startsWith('// 在此编写')) {
+                        editor.setValue('// 在此编写 TypeScript 代码\n// 编写完成后点击"运行"按钮查看结果\n\n');
+                    }
+                }
+
+                document.querySelectorAll('.topic-item').forEach(item => {
+                    item.classList.remove('active');
+                    if (item.dataset.topicId === topicId) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+        }
+
+        function renderMaterials(topic) {
+            const container = document.getElementById('materials-content');
+
+            if (!topic) {
+                container.innerHTML = `
+                    <div class="ai-loading">
+                        <i class="fas fa-robot"></i>
+                        <h3>🤖 AI 正在编写教材<span class="ai-loading-dots"></span></h3>
+                        <p>请在终端中与 AI 对话，AI 会根据你的需求生成个性化学习内容。<br>内容生成后会自动显示在这里。</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // 渲染练习题到编辑器上方面板
+            renderExercisePanel(topic);
+
+            // Markdown 渲染（不包含练习题）
+            let markdown = `# ${topic.id} ${topic.title}\n\n`;
+
+            if (topic.explanation) {
+                markdown += `## 概念讲解\n\n${topic.explanation}\n\n`;
+            }
+
+            if (topic.examples && topic.examples.length > 0) {
+                markdown += `## 代码示例\n\n`;
+                topic.examples.forEach(example => {
+                    markdown += '```typescript\n' + example + '\n```\n\n';
+                });
+            }
+
+            marked.setOptions({ breaks: true, gfm: true });
+            container.innerHTML = `<div class="markdown-body">${marked.parse(markdown)}</div>`;
+        }
+
+        function renderExercisePanel(topic) {
+            const panel = document.getElementById('exercise-panel');
+            const titleEl = document.getElementById('exercise-title-text');
+            const descEl = document.getElementById('exercise-description');
+            const expectedEl = document.getElementById('exercise-expected');
+            const hintsPanel = document.getElementById('hints-panel');
+
+            if (!topic || !topic.exercise) {
+                panel.classList.add('hidden');
+                return;
+            }
+
+            panel.classList.remove('hidden');
+            titleEl.textContent = topic.exercise.title || '练习题目';
+            descEl.textContent = topic.exercise.description || '';
+
+            if (topic.exercise.expectedOutput) {
+                expectedEl.textContent = '预期输出: ' + topic.exercise.expectedOutput;
+                expectedEl.style.display = 'block';
+            } else {
+                expectedEl.style.display = 'none';
+            }
+
+            // 渲染提示
+            if (topic.exercise.hints && topic.exercise.hints.length > 0) {
+                hintsPanel.innerHTML = topic.exercise.hints.map((hint, i) =>
+                    `<div class="hint-item"><span class="hint-number">${i + 1}</span>${hint}</div>`
+                ).join('');
+            } else {
+                hintsPanel.innerHTML = '<div class="hint-item">暂无提示</div>';
+            }
+
+            hintsPanel.classList.remove('show');
+        }
+
+        function toggleHints() {
+            const hintsPanel = document.getElementById('hints-panel');
+            hintsPanel.classList.toggle('show');
+        }
+
+        function renderTopicsList() {
+            if (!learningOutline) return;
+
+            const container = document.getElementById('topics-list');
+            let html = '';
+
+            learningOutline.modules.forEach(mod => {
+                const completedCount = mod.topics.filter(t => t.status === 'done').length;
+                html += `<div class="module-title">${mod.name} (${completedCount}/${mod.topics.length})</div>`;
+
+                mod.topics.forEach(topic => {
+                    const status = topic.status || 'pending';
+                    const statusText = {
+                        'pending': '未学习',
+                        'done': '已完成',
+                        'note': topic.note || '备注'
+                    }[status];
+
+                    html += `
+                        <div class="topic-item ${status}" data-topic-id="${topic.id}" onclick="loadTopic('${topic.id}')">
+                            <div class="topic-status-icon">
+                                <i class="fas ${status === 'done' ? 'fa-check-circle' : status === 'note' ? 'fa-sticky-note' : 'fa-circle'}"></i>
+                            </div>
+                            <span class="topic-item-title">${topic.title}</span>
+                            <span class="topic-status-badge">${statusText}</span>
+                        </div>
+                    `;
+                });
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderProgress() {
+            if (!learningOutline) return;
+
+            let total = 0, completed = 0;
+            learningOutline.modules.forEach(mod => {
+                mod.topics.forEach(topic => {
+                    total++;
+                    if (topic.status === 'done') completed++;
+                });
+            });
+
+            const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+            document.getElementById('p-text').innerText = pct + '%';
+            document.getElementById('p-fill').style.width = pct + '%';
+            document.getElementById('p-completed').innerText = '已完成: ' + completed;
+            document.getElementById('p-total').innerText = '总计: ' + total;
+        }
+
+        async function runCode() {
+            const code = editor.getValue();
+            updateStatus('compiling', '编译中...');
+
+            try {
+                // 编译 TypeScript
+                const compilerOptions = {
+                    target: ts.ScriptTarget.ES2015,
+                    module: ts.ModuleKind.CommonJS
+                };
+
+                const result = ts.transpileModule(code, {
+                    compilerOptions,
+                    reportDiagnostics: true,
+                    fileName: 'temp.ts'
+                });
+
+                // 显示编译后的代码
+                document.getElementById('preview-compiled').innerHTML = `<code class="compiled-code">${escapeHtml(result.outputText)}</code>`;
+
+                // 使用 transpileModule 的诊断信息
+                const diagnostics = result.diagnostics || [];
+
+                if (diagnostics.length > 0) {
+                    let errorHtml = '';
+                    diagnostics.forEach(d => {
+                        const line = d.file ? d.file.getLineAndCharacterOfPosition(d.start) : { line: 0, character: 0 };
+                        errorHtml += `
+                            <div class="error-item">
+                                <div class="error-file">temp.ts(${line.line + 1},${line.character + 1})</div>
+                                <div>TS${d.code}: ${flattenDiagnosticMessageText(d.messageText)}</div>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('preview-errors').innerHTML = errorHtml;
+                    switchPreview('errors');
+                    updateStatus('error', '编译失败');
+                    return;
+                }
+
+                document.getElementById('preview-errors').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle" style="color:var(--accent-green)"></i>
+                        <h3>编译成功</h3>
+                        <p>没有 TypeScript 错误</p>
+                    </div>
+                `;
+
+                // 执行代码
+                let output = [];
+                let originalLog = console.log;
+                let originalWarn = console.warn;
+                let originalError = console.error;
+
+                console.log = (...args) => output.push({ type: 'log', text: args.map(a => formatOutput(a)).join(' ') });
+                console.warn = (...args) => output.push({ type: 'warn', text: args.map(a => formatOutput(a)).join(' ') });
+                console.error = (...args) => output.push({ type: 'error', text: args.map(a => formatOutput(a)).join(' ') });
+
+                try {
+                    new Function(result.outputText)();
+                    console.log = originalLog;
+                    console.warn = originalWarn;
+                    console.error = originalError;
+
+                    if (output.length > 0) {
+                        document.getElementById('preview-output').innerHTML =
+                            output.map(line => `<div class="output-line ${line.type}">${escapeHtml(line.text)}</div>`).join('');
+                    } else {
+                        document.getElementById('preview-output').innerHTML = `
+                            <div class="output-line info">代码已执行，无控制台输出</div>
+                        `;
+                    }
+                    switchPreview('output');
+                    updateStatus('synced', '运行完成');
+                } catch (err) {
+                    console.log = originalLog;
+                    console.warn = originalWarn;
+                    console.error = originalError;
+                    document.getElementById('preview-output').innerHTML = `
+                        <div class="output-line error">${escapeHtml(err.toString())}</div>
+                    `;
+                    switchPreview('output');
+                    updateStatus('error', '运行错误');
+                }
+            } catch (err) {
+                console.error('Compile error:', err);
+                document.getElementById('preview-errors').innerHTML = `
+                    <div class="error-item">
+                        <div>编译错误: ${escapeHtml(err.toString())}</div>
+                    </div>
+                `;
+                switchPreview('errors');
+                updateStatus('error', '编译失败');
+            }
+        }
+
+        function formatOutput(arg) {
+            if (typeof arg === 'string') return arg;
+            if (typeof arg === 'number') return String(arg);
+            if (typeof arg === 'boolean') return String(arg);
+            if (arg === null) return 'null';
+            if (arg === undefined) return 'undefined';
+            try {
+                return JSON.stringify(arg);
+            } catch {
+                return String(arg);
+            }
+        }
+
+        function flattenDiagnosticMessageText(diag) {
+            if (typeof diag === 'string') return diag;
+            if (diag.messageText) return flattenDiagnosticMessageText(diag.messageText);
+            if (Array.isArray(diag)) return diag.map(d => flattenDiagnosticMessageText(d)).join('');
+            return String(diag);
+        }
+
+        function updateStatus(type, text) {
+            const status = document.getElementById('status');
+            status.className = type;
+            const icon = type === 'synced' ? 'check' : type === 'typing' ? 'spinner' : type === 'compiling' ? 'circle-notch' : 'circle';
+            const spin = (type === 'typing' || type === 'compiling') ? ' fa-spin' : '';
+            status.innerHTML = `<i class="fas ${spin} ${icon}"></i><span>${text}</span>`;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        require.config({
+            paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs' }
+        });
+
+        require(['vs/editor/editor.main'], function() {
+            // 根据当前主题选择编辑器主题
+            const isLight = document.documentElement.classList.contains('light-theme');
+            const monacoTheme = isLight ? 'vs' : 'vs-dark';
+
+            editor = monaco.editor.create(document.getElementById('editor-container'), {
+                value: '// 在此编写 TypeScript 代码\n// 编写完成后点击"运行"按钮查看结果\n\n',
+                language: 'typescript',
+                theme: monacoTheme,
+                automaticLayout: true,
+                fontSize: 14,
+                fontFamily: "'Fira Code', 'Consolas', monospace",
+                lineHeight: 22,
+                minimap: { enabled: true, maxColumn: 80 },
+                scrollBeyondLastLine: false,
+                renderWhitespace: 'selection',
+                tabSize: 4,
+                wordWrap: 'on',
+                padding: { top: 16 }
+            });
+
+            editor.onDidChangeCursorPosition(e => {
+                document.getElementById('cursor-pos').textContent =
+                    `Ln ${e.position.lineNumber}, Col ${e.position.column}`;
+            });
+
+            editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, function() {
+                runCode();
+            });
+
+            let saveTimeout;
+            editor.onDidChangeModelContent(() => {
+                updateStatus('typing', '输入中...');
+                clearTimeout(saveTimeout);
+                saveTimeout = setTimeout(() => {
+                    const code = editor.getValue();
+                    fetch('/api/user-code', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ code })
+                    }).then(res => res.ok ? updateStatus('synced', '已保存') : updateStatus('error', '保存失败'));
+                }, 1000);
+            });
+        });
+
+        window.onload = async function() {
+            await loadOutline();
+            await loadCurrentTopic();
+
+            // 启动 5 秒轮询，检查是否有新内容
+            pollInterval = setInterval(async () => {
+                await loadCurrentTopic();
+                // 如果大纲有更新，也会重新渲染
+                await loadOutline();
+            }, 5000);
+        };
+
+        // 页面卸载时清除轮询
+        window.onbeforeunload = function() {
+            if (pollInterval) {
+                clearInterval(pollInterval);
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "learnerLevel": "初学者",
+    "goal": "工作需要",
+    "duration": "1-2周",
+    "style": "理论+实践均衡",
+    "generatedAt": "2024-01-15T10:30:00Z"
+  },
+  "modules": [
+    {
+      "id": 1,
+      "title": "第一章：基础类型",
+      "topics": [
+        {
+          "id": "101",
+          "title": "环境搭建 & Hello World",
+          "status": "pending",
+          "explanation": "## 环境搭建\n\nTypeScript 是 JavaScript 的超集，需要编译成 JavaScript 才能在浏览器中运行。\n\n### 安装方式\n\n```bash\nnpm install -g typescript\n```\n\n### 编译运行\n\n```bash\ntsc hello.ts  # 编译\nnode hello.js # 运行\n```\n\n### 第一个程序\n\n创建一个 `.ts` 文件，编写 TypeScript 代码，然后编译运行。",
+          "examples": [
+            "// 示例1：第一个 TypeScript 程序\nlet message: string = \"Hello, TypeScript!\";\nconsole.log(message);",
+            "// 示例2：编译类型检查\ntypeMessage(name: string) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(typeMessage(\"World\"));",
+            "// 示例3：错误示例 - 类型不匹配\n// let count: number = \"hello\"; // 编译错误\n\nlet count: number = 42; // 正确\nconsole.log(count);"
+          ],
+          "exercise": {
+            "title": "练习：编写 Hello World",
+            "description": "创建一个字符串类型的变量 `greeting`，赋值为 \"Hello, World!\"，然后使用 console.log 打印它。",
+            "starterCode": "// 声明 greeting 变量\n\n// 打印变量\nconsole.log();",
+            "expectedOutput": "Hello, World!",
+            "hints": [
+              "使用 let 关键字声明变量",
+              "类型注解格式：let greeting: string = \"值\"",
+              "使用 console.log(greeting) 打印变量"
+            ]
+          }
+        },
+        {
+          "id": "102",
+          "title": "原始类型 (string, number, boolean)",
+          "status": "pending",
+          "explanation": "## 原始类型\n\nTypeScript 有三种最基本的原始类型。\n\n### string 类型\n\n用于文本数据，必须使用引号（单引号或双引号）。\n\n```typescript\nlet name: string = \"Alice\";\nlet greeting: string = 'Hello';\n```\n\n### number 类型\n\n用于数值，包括整数和浮点数。\n\n```typescript\nlet age: number = 25;\nlet price: number = 99.99;\n```\n\n### boolean 类型\n\n表示逻辑值，只能是 `true` 或 `false`。\n\n```typescript\nlet isActive: boolean = true;\nlet isComplete: boolean = false;\n```",
+          "examples": [
+            "// 示例1：声明原始类型变量\nlet userName: string = \"TypeScript\";\nlet userAge: number = 18;\nlet isStudent: boolean = true;\n\nconsole.log(userName, userAge, isStudent);",
+            "// 示例2：类型的使用场景\nfunction calculateDiscount(price: number, isMember: boolean): number {\n  if (isMember) {\n    return price * 0.9; // 会员打9折\n  }\n  return price;\n}\n\nconsole.log(calculateDiscount(100, true)); // 90",
+            "// 示例3：类型推断\n// TypeScript 可以自动推断类型\nlet message = \"Hello\"; // 推断为 string\nlet count = 42;       // 推断为 number\nlet visible = true;    // 推断为 boolean"
+          ],
+          "exercise": {
+            "title": "练习：声明基本类型变量",
+            "description": "声明三个变量：\n- 字符串类型 `name`，值为你的名字\n- 数字类型 `age`，值为你的年龄\n- 布尔类型 `isDeveloper`，值为 true\n\n然后依次打印这三个变量。",
+            "starterCode": "// 声明变量\nlet name: string = \"\";\nlet age: number = 0;\nlet isDeveloper: boolean = false;\n\n// 打印变量\nconsole.log();",
+            "expectedOutput": "YourName YourAge true",
+            "hints": [
+              "字符串要用引号包裹",
+              "数字直接写，不用引号",
+              "布尔值是 true 或 false（全部小写）"
+            ]
+          }
+        },
+        {
+          "id": "103",
+          "title": "数组与元组",
+          "status": "pending",
+          "explanation": "## 数组\n\n数组用于存储多个相同类型的值。\n\n### 数组类型语法\n\n```typescript\n// 方式1：类型[]\nlet numbers: number[] = [1, 2, 3];\n\n// 方式2：Array<类型>\nlet strings: Array<string> = [\"a\", \"b\", \"c\"];\n```\n\n## 元组\n\n元组是固定长度、每个位置类型固定的数组。\n\n```typescript\nlet user: [string, number] = [\"Alice\", 25];\n```",
+          "examples": [
+            "// 示例1：数组的基本使用\nlet scores: number[] = [85, 90, 78];\nlet names: string[] = [\"Alice\", \"Bob\", \"Charlie\"];\n\nconsole.log(scores[0]); // 85\nconsole.log(names.length); // 3",
+            "// 示例2：数组方法\nlet numbers: number[] = [1, 2, 3, 4, 5];\nnumbers.push(6);           // 添加元素\nnumbers.pop();            // 移除最后一个元素\nconsole.log(numbers);     // [1, 2, 3, 4, 5, 6]",
+            "// 示例3：元组的使用\nlet person: [string, number, boolean] = [\"Alice\", 25, true];\n\nlet name: string = person[0];\nlet age: number = person[1];\nlet isActive: boolean = person[2];"
+          ],
+          "exercise": {
+            "title": "练习：数组和元组",
+            "description": "1. 创建一个数字数组 `fruits`，包含三个水果名称\n2. 创建一个元组 `user`，包含姓名（字符串）和年龄（数字）\n3. 打印数组的第一个元素和元组的两个元素",
+            "starterCode": "// 创建水果数组\nlet fruits: string[] = [];\n\n// 创建用户元组\nlet user: [string, number] = [\"\", 0];\n\n// 打印结果\nconsole.log();",
+            "expectedOutput": "apple Alice 25",
+            "hints": [
+              "数组用 [] 包裹，元素用逗号分隔",
+              "元组也是用 []，但类型要和声明一致",
+              "使用索引访问元素，如 fruits[0]"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "第二章：对象与接口",
+      "topics": [
+        {
+          "id": "201",
+          "title": "Interface 基础",
+          "status": "pending",
+          "explanation": "## Interface 接口\n\n接口用于定义对象的结构。\n\n### 基本语法\n\n```typescript\ninterface User {\n  name: string;\n  age: number;\n}\n\nlet user: User = { name: \"Alice\", age: 25 };\n```\n\n### 接口的好处\n\n- 类型检查：确保对象符合预期结构\n- 代码提示：IDE 可以提供自动完成\n- 文档作用：接口本身就是文档",
+          "examples": [
+            "// 示例1：定义和使用接口\ninterface Person {\n  name: string;\n  age: number;\n}\n\nlet alice: Person = { name: \"Alice\", age: 25 };\nconsole.log(alice.name);",
+            "// 示例2：接口与函数\ninterface User {\n  name: string;\n  email: string;\n}\n\nfunction sendWelcome(user: User) {\n  console.log(`Welcome, ${user.name}!`);\n}\n\nsendWelcome({ name: \"Bob\", email: \"bob@example.com\" });",
+            "// 示例3：可选属性\ninterface Product {\n  name: string;\n  price: number;\n  description?: string;  // 可选\n}\n\nlet book: Product = { name: \"TypeScript Book\", price: 39.99 };"
+          ],
+          "exercise": {
+            "title": "练习：定义 User 接口",
+            "description": "定义一个 User 接口，包含：\n- id: number\n- name: string\n- email: string\n\n然后创建一个符合该接口的对象并打印 name 属性。",
+            "starterCode": "// 定义 User 接口\ninterface User {\n  // 在这里添加属性\n}\n\n// 创建符合接口的对象\nlet user: User = {\n  \n};\n\n// 打印 name\nconsole.log();",
+            "expectedOutput": "Alice",
+            "hints": [
+              "接口使用 interface 关键字定义",
+              "属性格式：name: type;",
+              "对象属性用逗号分隔"
+            ]
+          }
+        },
+        {
+          "id": "202",
+          "title": "可选属性与只读属性",
+          "status": "pending",
+          "explanation": "## 可选属性\n\n使用 `?` 标记可选属性：\n\n```typescript\ninterface User {\n  name: string;\n  age?: number;  // 可选\n}\n```\n\n## 只读属性\n\n使用 `readonly` 标记只读属性：\n\n```typescript\ninterface Config {\n  readonly apiKey: string;\n  endpoint: string;\n}\n```",
+          "examples": [
+            "// 示例1：可选属性\ninterface Person {\n  name: string;\n  age?: number;\n}\n\nlet alice: Person = { name: \"Alice\" };        // OK\nlet bob: Person = { name: \"Bob\", age: 25 };    // OK",
+            "// 示例2：只读属性\ninterface User {\n  readonly id: number;\n  name: string;\n}\n\nlet user: User = { id: 1, name: \"Alice\" };\n// user.id = 2;  // 错误：不能修改只读属性\nuser.name = \"Bob\";  // OK",
+            "// 示例3：组合使用\ninterface Product {\n  readonly id: number;\n  name: string;\n  price?: number;\n}\n\nlet product: Product = { id: 1, name: \"Book\" };\nconsole.log(product.name);"
+          ],
+          "exercise": {
+            "title": "练习：可选与只读属性",
+            "description": "定义一个 Settings 接口：\n- readonly id: number（只读）\n- theme: string（必需）\n- fontSize?: number（可选）\n\n创建对象并尝试修改 theme（可以）和 id（不可以）。",
+            "starterCode": "interface Settings {\n  // 添加属性定义\n}\n\nlet settings: Settings = {\n  id: 1,\n  theme: \"dark\"\n};\n\n// 尝试修改\nsettings.theme = \"light\";\n// settings.id = 2;  // 这行会报错\n\nconsole.log(settings.theme);",
+            "expectedOutput": "light",
+            "hints": [
+              "只读属性用 readonly 关键字",
+              "可选属性在属性名后加 ?",
+              "只读属性不能在赋值后修改"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

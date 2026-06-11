@@ -1,0 +1,378 @@
+{
+  "meta": {
+    "learnerLevel": "有经验想系统化",
+    "goal": "工作需要",
+    "duration": "5-7天",
+    "style": "理论+实践均衡",
+    "generatedAt": "2025-01-31T12:00:00Z"
+  },
+  "modules": [
+    {
+      "id": 1,
+      "name": "TypeScript 基础速览（Python 开发者视角）",
+      "topics": [
+        {
+          "id": "101",
+          "title": "TypeScript vs Python：核心差异与类型系统",
+          "status": "pending",
+          "content": {
+            "explanation": "# TypeScript vs Python：核心差异与类型系统\n\n作为资深 Python 开发者，你已经熟悉了动态类型和解释执行。TypeScript 作为 JavaScript 的超集，采用了完全不同的类型系统设计理念。\n\n## 核心差异对比\n\n| 特性 | Python | TypeScript |\n|------|--------|------------|\n| 类型检查 | 运行时（duck typing） | 编译时（静态类型） |\n| 执行方式 | 解释执行 | 编译为 JS 后执行 |\n| 类型声明 | 可选（类型提示） | 必须（类型注解） |\n| 空值处理 | None | null / undefined |\n| 编译步骤 | 无 | tsc 编译 |\n\n## TypeScript 的类型系统特点\n\n### 1. 静态类型 vs 鸭子类型\n\nPython 使用鸭子类型：`if it walks like a duck and quacks like a duck...`\n\n```python\n# Python 鸭子类型\nclass Duck:\n    def quack(self):\n        print(\"Quack!\")\n\nclass Person:\n    def quack(self):\n        print(\"I'm quacking like a duck!\")\n\ndef make_quack(duck):\n    duck.quack()  # 只要有 quack 方法就能调用\n```\n\nTypeScript 使用结构化类型系统（Structural Typing）：\n\n```typescript\n// TypeScript 结构化类型\ninterface Quackable {\n  quack(): void;\n}\n\nclass Duck implements Quackable {\n  quack(): void {\n    console.log(\"Quack!\");\n  }\n}\n\nclass Person implements Quackable {\n  quack(): void {\n    console.log(\"I'm quacking like a duck!\");\n  }\n}\n\nfunction makeQuack(duck: Quackable): void {\n  duck.quack();\n}\n// Duck 和 Person 都可以，因为它们都实现了 Quackable 接口\n```\n\n### 2. 类型注解是必须的\n\nPython 的类型提示是可选的，不影响运行时：\n\n```python\n# Python - 类型提示是可选的\ndef greet(name: str) -> str:\n    return f\"Hello, {name}\"\n\ngreet(123)  # 运行时不会报错\n```\n\nTypeScript 的类型注解在编译时检查：\n\n```typescript\n// TypeScript - 类型是编译时检查\nfunction greet(name: string): string {\n  return `Hello, ${name}`;\n}\n\ngreet(123);  // 编译错误\n```\n\n### 3. 空值处理\n\nPython 使用 None 处理空值，TypeScript 使用 null 和 undefined，需要显式处理。",
+            "examples": [
+              "// 示例1：Python 函数 vs TypeScript 函数\n// Python\ndef add(a, b):\n    return a + b\n\n// TypeScript - 显式类型注解\nfunction add(a: number, b: number): number {\n  return a + b;\n}",
+              "// 示例2：鸭子类型对比\n// Python - 任何有 __len__ 的对象都可以用 len()\nclass CustomList:\n    def __len__(self):\n        return 100\n\n// TypeScript - 使用接口约束\ninterface HasLength {\n  length: number;\n}\n\nfunction printLength(obj: HasLength): void {\n  console.log(obj.length);\n}\n\nprintLength([1, 2, 3]);\nprintLength({ length: 42, value: \"test\" });"
+            ],
+            "exercise": {
+              "title": "比较 Python 和 TypeScript 的类型处理",
+              "description": "将以下 Python 代码转换为 TypeScript，并添加适当的类型注解：\n\n1. 定义一个 `User` 类型，包含 `name`（字符串）和 `age`（数字）\n2. 创建一个函数 `formatUser`，接收 User 对象，返回格式化字符串\n3. 处理可能的空值情况",
+              "starterCode": "// 定义 User 接口\ninterface User {\n  name: string;\n  age: number;\n}\n\n// 可选：使用 nullable 类型\ntype NullableUser = User | null;\n\n// 转换以下 Python 函数\n// def format_user(user):\n//     if user is None:\n//         return \"No user\"\n//     return f\"{user['name']} is {user['age']} years old\"\n\nfunction formatUser(user: NullableUser): string {\n  // 在这里添加你的实现\n  return \"\";\n}\n\n// 测试用例\nconst user1: User = { name: \"Alice\", age: 30 };\nconst user2: NullableUser = null;\n\nconsole.log(formatUser(user1));\nconsole.log(formatUser(user2));",
+              "expectedOutput": "Alice is 30 years old\nNo user",
+              "hints": [
+                "使用 User | null 作为参数类型",
+                "使用 if (user === null) 检查空值",
+                "使用模板字符串格式化输出"
+              ]
+            }
+          }
+        },
+        {
+          "id": "102",
+          "title": "基础类型与类型注解",
+          "status": "pending",
+          "content": {
+            "explanation": "# 基础类型与类型注解\n\nTypeScript 的基础类型与 Python 有很多相似之处。\n\n## 原始类型\n\n- **string**：文本数据\n- **number**：所有数值\n- **boolean**：true / false\n- **undefined**：未定义\n- **null**：空值\n\n## 数组类型\n\n```typescript\n// 方式1：类型 + []\nlet numbers: number[] = [1, 2, 3];\n\n// 方式2：泛型 Array<type>\nlet numbers2: Array<number> = [1, 2, 3];\n```\n\n## 元组（Tuple）\n\nTypeScript 特有的固定长度数组：\n\n```typescript\nlet point: [number, number] = [10, 20];\n```\n\n## 枚举（Enum）\n\n```typescript\nenum Status {\n  Pending = \"pending\",\n  Active = \"active\"\n}\n```\n\n## 联合类型与类型别名\n\n```typescript\ntype ID = string | number;\ntype UserStatus = \"active\" | \"inactive\" | \"banned\";\n```",
+            "examples": [
+              "// 示例1：基础类型声明\nlet name: string = \"AI Agent\";\nlet version: number = 4.0;\nlet isActive: boolean = true;\n\n// 数组\nlet scores: number[] = [95, 87, 92];\n\n// 元组\nlet rgb: [number, number, number] = [255, 128, 0];\n\n// 枚举\nenum LogLevel {\n  DEBUG = \"DEBUG\",\n  INFO = \"INFO\"\n}\n\nfunction log(message: string, level: LogLevel = LogLevel.INFO): void {\n  console.log(`[${level}] ${message}`);\n}",
+              "// 示例2：类型别名与联合类型\ntype UserID = string | number;\ntype ProcessingStatus = \"idle\" | \"processing\" | \"completed\" | \"failed\";\n\ninterface AgentState {\n  id: UserID;\n  status: ProcessingStatus;\n  position: { x: number; y: number };\n}"
+            ],
+            "exercise": {
+              "title": "定义 AI Agent 配置类型",
+              "description": "为一个 AI Agent 系统定义完整的配置类型：\n\n1. 创建类型别名 `AgentID`（字符串或数字）\n2. 定义 `ModelType` 枚举（GPT-4、GPT-3.5、Claude）\n3. 创建 `AgentConfig` 接口\n4. 创建配置对象并打印",
+              "starterCode": "// 1. 定义 AgentID 类型别名\ntype AgentID = string | number;\n\n// 2. 定义 ModelType 枚举\nenum ModelType {\n  GPT4 = \"GPT-4\",\n  GPT35 = \"GPT-3.5\",\n  Claude = \"Claude\"\n}\n\n// 3. 定义 AgentConfig 接口\ninterface AgentConfig {\n  id: AgentID;\n  model: ModelType;\n  temperature?: number;\n  maxTokens?: number;\n  systemPrompt: string;\n}\n\n// 4. 创建配置对象\nconst config: AgentConfig = {\n  id: \"agent-001\",\n  model: ModelType.GPT4,\n  temperature: 0.7,\n  systemPrompt: \"You are a helpful AI assistant.\"\n};\n\n// 5. 打印配置\nfunction printConfig(config: AgentConfig): string {\n  return `Agent ${config.id} using ${config.model}`;\n}\n\nconsole.log(printConfig(config));",
+              "expectedOutput": "Agent agent-001 using GPT-4",
+              "hints": [
+                "枚举成员赋值：GPT4 = \"GPT-4\"",
+                "可选属性使用 ? 符号"
+              ]
+            }
+          }
+        },
+        {
+          "id": "103",
+          "title": "函数类型与类型推导",
+          "status": "pending",
+          "content": {
+            "explanation": "# 函数类型与类型推导\n\nTypeScript 的函数类型系统比 Python 更严格。\n\n## 函数类型注解\n\n```typescript\nfunction greet(name: string): string {\n  return `Hello, ${name}`;\n}\n\n// 箭头函数类型\nconst add: (a: number, b: number) => number = (a, b) => a + b;\n```\n\n## 可选参数与默认参数\n\n```typescript\n// 可选参数使用 ?\nfunction greet(name: string, greeting?: string): string {\n  return greeting ? `${greeting}, ${name}!` : `Hello, ${name}`;\n}\n```\n\n## 类型推导\n\nTypeScript 会自动推断变量类型，减少冗余注解。\n\n## 函数重载\n\n```typescript\nfunction process(input: string): string;\nfunction process(input: number): number;\nfunction process(input: string | number): string | number {\n  return input;\n}\n```",
+            "examples": [
+              "// 示例1：函数类型完整注解\nfunction mapAI(\n  items: string[],\n  transform: (item: string) => string\n): string[] {\n  return items.map(transform);\n}\n\nconst words = [\"hello\", \"world\"];\nconst uppercased = mapAI(words, (s) => s.toUpperCase());\nconsole.log(uppercased);",
+              "// 示例2：泛型函数与类型推导\nfunction firstElement<T>(arr: T[]): T | undefined {\n  return arr[0];\n}\n\nconst nums = [1, 2, 3];\nconst firstNum = firstElement(nums);\n\nfunction pair<K, V>(key: K, value: V): [K, V] {\n  return [key, value];\n}\n\nconst p = pair(\"age\", 25);"
+            ],
+            "exercise": {
+              "title": "实现 AI Agent 消息处理函数",
+              "description": "实现一个消息处理函数系统：\n\n1. 定义 `Message` 接口\n2. 创建工厂函数 `createMessage`\n3. 实现 `filterMessages` 函数\n4. 实现 `countTokens` 函数",
+              "starterCode": "// 1. 定义 Message 接口\ninterface Message {\n  role: \"user\" | \"assistant\" | \"system\";\n  content: string;\n  timestamp: number;\n}\n\n// 2. 创建工厂函数\nfunction createMessage(\n  role: Message[\"role\"],\n  content: string\n): Message {\n  return { role, content, timestamp: Date.now() };\n}\n\n// 3. 过滤函数\nfunction filterMessages(\n  messages: Message[],\n  role: Message[\"role\"]\n): Message[] {\n  return [];\n}\n\n// 4. Token 计数回调\ntype TokenCounter = (content: string) => number;\n\nfunction countTokens(\n  messages: Message[],\n  counter: TokenCounter\n): number {\n  return 0;\n}\n\n// 测试\nconst messages: Message[] = [\n  createMessage(\"system\", \"You are helpful.\"),\n  createMessage(\"user\", \"Hello!\"),\n  createMessage(\"user\", \"How are you?\")\n];\n\nconsole.log(\"User messages:\", filterMessages(messages, \"user\"));\nconsole.log(\"Total tokens:\", countTokens(messages, (s) => s.split(\" \").length));",
+              "expectedOutput": "User messages: [ messages... ]\nTotal tokens: 8",
+              "hints": [
+                "filterMessages 使用 messages.filter(m => m.role === role)",
+                "countTokens 使用 messages.reduce 累加"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "类型进阶与 AI 开发核心概念",
+      "topics": [
+        {
+          "id": "201",
+          "title": "接口与类型别名（对比 Python 抽象类）",
+          "status": "pending",
+          "content": {
+            "explanation": "# 接口与类型别名\n\nTypeScript 的接口类似于 Python 的抽象基类，但更轻量。\n\n## 接口扩展（extends）\n\n```typescript\ninterface Animal {\n  name: string;\n}\n\ninterface Dog extends Animal {\n  breed: string;\n}\n```\n\n## 对比 Python ABC\n\nPython 使用 ABC 模块，TypeScript 使用 interface 和 implements。\n\n## 可选属性与只读属性\n\n```typescript\ninterface Config {\n  timeout?: number;\n  readonly id: string;\n}\n```",
+            "examples": [
+              "// 示例1：接口定义与实现\ninterface LLM {\n  name: string;\n  complete(prompt: string): Promise<string>;\n}\n\nclass GPT4 implements LLM {\n  name = \"GPT-4\";\n  async complete(prompt: string): Promise<string> {\n    return `Completion for: ${prompt}`;\n  }\n}",
+              "// 示例2：接口扩展\ninterface BaseAgent {\n  name: string;\n  start(): void;\n}\n\ninterface ChatAgent extends BaseAgent {\n  chat(message: string): Promise<string>;\n}\n\nclass MyChatAgent implements ChatAgent {\n  name = \"ChatBot\";\n  start(): void {}\n  async chat(message: string): Promise<string> {\n    return `Response to: ${message}`;\n  }\n}"
+            ],
+            "exercise": {
+              "title": "设计 AI Agent 接口层级",
+              "description": "设计一个 AI Agent 接口系统：\n\n1. 定义 `BaseAgent` 接口\n2. 定义 `LLMAgent` 接口，扩展 BaseAgent\n3. 创建 `MyAgent` 类实现接口",
+              "starterCode": "// 1. BaseAgent 接口\ninterface BaseAgent {\n  name: string;\n  version: string;\n  status: \"idle\" | \"running\" | \"stopped\";\n  start(): void;\n  stop(): void;\n}\n\n// 2. LLMAgent 接口，扩展 BaseAgent\ninterface LLMAgent extends BaseAgent {\n  model: string;\n  complete(prompt: string): Promise<string>;\n}\n\n// 3. 实现接口的类\nclass MyAgent implements LLMAgent {\n  name: string;\n  version: string;\n  status: \"idle\" | \"running\" | \"stopped\";\n  model: string;\n\n  constructor(name: string, model: string) {\n    this.name = name;\n    this.version = \"1.0.0\";\n    this.status = \"idle\";\n    this.model = model;\n  }\n\n  start(): void {\n    this.status = \"running\";\n  }\n\n  stop(): void {\n    this.status = \"stopped\";\n  }\n\n  async complete(prompt: string): Promise<string> {\n    return `[${this.model}] ${prompt}`;\n  }\n}\n\n// 测试\nconst agent = new MyAgent(\"TestAgent\", \"GPT-4\");\nagent.start();\nagent.complete(\"Hello\").then(console.log);",
+              "expectedOutput": "[GPT-4] Hello",
+              "hints": [
+                "使用 extends 继承父接口",
+                "在类构造函数中初始化所有属性"
+              ]
+            }
+          }
+        },
+        {
+          "id": "202",
+          "title": "泛型编程在 AI 开发中的应用",
+          "status": "pending",
+          "content": {
+            "explanation": "# 泛型编程在 AI 开发中的应用\n\n泛型是 TypeScript 最强大的特性之一。\n\n## 基本泛型语法\n\n```typescript\nfunction identity<T>(value: T): T {\n  return value;\n}\n\nidentity<string>(\"hello\");\nidentity<number>(42);\n```\n\n## 泛型约束\n\n```typescript\nfunction logLength<T extends { length: number }>(item: T): void {\n  console.log(item.length);\n}\n```\n\n## 多泛型参数\n\n```typescript\nfunction pair<K, V>(key: K, value: V): [K, V] {\n  return [key, value];\n}\n```",
+            "examples": [
+              "// 示例1：泛型消息类型\ninterface Message<T = string> {\n  id: string;\n  role: \"user\" | \"assistant\";\n  content: T;\n}\n\nconst textMsg: Message<string> = { id: \"1\", role: \"user\", content: \"Hello\" };\n\ninterface StructuredContent {\n  type: string;\n  data: unknown;\n}\n\nconst structMsg: Message<StructuredContent> = {\n  id: \"2\",\n  role: \"assistant\",\n  content: { type: \"code\", data: \"test\" }\n};",
+              "// 示例2：泛型缓存\nfunction withCache<T, Args extends unknown[]>(\n  fn: (...args: Args) => Promise<T>,\n  cacheKey: (...args: Args) => string\n): (...args: Args) => Promise<T> {\n  const cache = new Map<string, T>();\n\n  return async (...args: Args) => {\n    const key = cacheKey(...args);\n    if (cache.has(key)) return cache.get(key)!;\n    const result = await fn(...args);\n    cache.set(key, result);\n    return result;\n  };\n}"
+            ],
+            "exercise": {
+              "title": "构建泛型 AI Pipeline",
+              "description": "实现一个泛型的 AI 处理 Pipeline：\n\n1. 定义 `PipelineStage` 泛型接口\n2. 实现 TextProcessor、OutputFormatter\n3. 创建 `Pipeline` 类",
+              "starterCode": "// 1. PipelineStage 泛型接口\ninterface PipelineStage<I, O> {\n  name: string;\n  process(input: I): Promise<O>;\n}\n\n// 2. 文本处理阶段\nclass TextProcessor implements PipelineStage<string, string> {\n  name = \"TextProcessor\";\n  async process(input: string): Promise<string> {\n    return input.trim().toLowerCase();\n  }\n}\n\n// 3. 输出格式化阶段\nclass OutputFormatter implements PipelineStage<string, { result: string; tokens: number }> {\n  name = \"OutputFormatter\";\n  async process(input: string): Promise<{ result: string; tokens: number }> {\n    return { result: `Processed: ${input}`, tokens: input.split(\" \").length };\n  }\n}\n\n// 4. Pipeline 类\nclass Pipeline<I, O> {\n  private stages: Array<PipelineStage<unknown, unknown>> = [];\n\n  addStage<T>(stage: PipelineStage<I, T>): Pipeline<I, T> {\n    this.stages.push(stage as PipelineStage<unknown, unknown>);\n    return this as unknown as Pipeline<I, T>;\n  }\n\n  async execute(input: I): Promise<O> {\n    let result: unknown = input;\n    for (const stage of this.stages) {\n      result = await (stage as PipelineStage<unknown, unknown>).process(result as never);\n    }\n    return result as O;\n  }\n}\n\n// 测试\nconst pipeline = new Pipeline<string, { result: string; tokens: number }>();\npipeline.addStage(new TextProcessor());\npipeline.addStage(new OutputFormatter());\n\npipeline.execute(\"  Hello World  \").then(console.log);",
+              "expectedOutput": "{ result: 'Processed: hello world', tokens: 2 }",
+              "hints": [
+                "PipelineStage<I, O> 表示输入类型 I，输出类型 O",
+                "需要类型转换串联不同阶段的类型"
+              ]
+            }
+          }
+        },
+        {
+          "id": "203",
+          "title": "工具类型与高级类型技巧",
+          "status": "pending",
+          "content": {
+            "explanation": "# 工具类型与高级类型技巧\n\nTypeScript 提供了丰富的内置工具类型。\n\n## 常用工具类型\n\n| 工具类型 | 说明 |\n|---------|------|\n| `Partial<T>` | 所有属性可选 |\n| `Required<T>` | 所有属性必需 |\n| `Pick<T, K>` | 选取部分属性 |\n| `Omit<T, K>` | 排除部分属性 |\n| `Record<K, T>` | 构造对象类型 |\n\n## 条件类型\n\n```typescript\ntype IsString<T> = T extends string ? true : false;\ntype A = IsString<string>;  // true\n```\n\n## 模板字面量类型\n\n```typescript\ntype EventName = `on${string}`;\n```",
+            "examples": [
+              "// 示例1：使用工具类型\ninterface APIResponse {\n  id: string;\n  name: string;\n  password: string;\n}\n\ntype PublicUser = Omit<APIResponse, \"password\">;\ntype UserBasic = Pick<APIResponse, \"id\" | \"name\">;\n\nconst user: PublicUser = { id: \"1\", name: \"Alice\" };",
+              "// 示例2：深度 Partial\ntype DeepPartial<T> = T extends object\n  ? { [P in keyof T]?: DeepPartial<T[P]> }\n  : T;\n\ninterface Config {\n  api: { endpoint: string; timeout: number };\n}\n\ntype OptionalConfig = DeepPartial<Config>;"
+            ],
+            "exercise": {
+              "title": "构建类型安全的配置系统",
+              "description": "使用工具类型构建配置管理系统：\n\n1. 定义 `AgentConfig` 接口\n2. 创建 `PublicConfig`（排除 apiKey）\n3. 创建 `UpdateConfig`（深度可选）\n4. 实现配置更新函数",
+              "starterCode": "interface AgentConfig {\n  name: string;\n  version: string;\n  apiKey: string;\n  model: string;\n  settings: { temperature: number; maxTokens: number };\n}\n\ntype PublicConfig = Omit<AgentConfig, \"apiKey\">;\n\ntype DeepPartial<T> = T extends object\n  ? { [P in keyof T]?: DeepPartial<T[P]> }\n  : T;\n\ntype ConfigUpdate = DeepPartial<AgentConfig>;\n\nfunction applyUpdate(current: AgentConfig, update: ConfigUpdate): AgentConfig {\n  const result = { ...current };\n  for (const key in update) {\n    const uv = update[key as keyof typeof update];\n    const cv = current[key as keyof typeof current];\n    if (uv && typeof uv === \"object\" && typeof cv === \"object\") {\n      (result as Record<string, unknown>)[key] = applyUpdate(cv as AgentConfig[keyof AgentConfig], uv as ConfigUpdate);\n    } else {\n      (result as Record<string, unknown>)[key] = uv;\n    }\n  }\n  return result;\n}\n\nconst config: AgentConfig = {\n  name: \"TestAgent\", version: \"1.0.0\", apiKey: \"sk-secret\",\n  model: \"gpt-4\", settings: { temperature: 0.7, maxTokens: 2000 }\n};\n\nconst update: ConfigUpdate = { settings: { temperature: 0.8 } };\nconsole.log(applyUpdate(config, update).settings.temperature);",
+              "expectedOutput": "0.8",
+              "hints": [
+                "使用 Omit<Type, Keys> 排除属性",
+                "递归处理嵌套对象"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "异步编程与 API 调用",
+      "topics": [
+        {
+          "id": "301",
+          "title": "Promise 与 async/await（对比 Python asyncio）",
+          "status": "pending",
+          "content": {
+            "explanation": "# Promise 与 async/await\n\nPython 使用 asyncio，TypeScript 使用 Promise 和 async/await。\n\n## Promise 基础\n\n```typescript\nconst promise = new Promise<string>((resolve, reject) => {\n  setTimeout(() => resolve(\"Result\"), 1000);\n});\n\npromise.then(result => console.log(result));\n```\n\n## async/await\n\n```typescript\nasync function fetchData(): Promise<string> {\n  const response = await fetch(\"https://api.example.com/data\");\n  return response.json();\n}\n```\n\n## 并行执行\n\n```typescript\nconst [result1, result2] = await Promise.all([task1(), task2()]);\nconst winner = await Promise.race([slowTask(), fastTask()]);\n```",
+            "examples": [
+              "// 示例1：Promise 基础操作\nfunction delay(ms: number): Promise<void> {\n  return new Promise(resolve => setTimeout(resolve, ms));\n}\n\nasync function parallelProcess<T>(\n  items: T[],\n  processor: (item: T) => Promise<T>\n): Promise<T[]> {\n  const promises = items.map(item => processor(item));\n  return Promise.all(promises);\n}",
+              "// 示例2：重试机制\nasync function withRetry<T>(\n  fn: () => Promise<T>,\n  maxAttempts: number = 3\n): Promise<T> {\n  let lastError: Error | undefined;\n  for (let attempt = 1; attempt <= maxAttempts; attempt++) {\n    try {\n      return await fn();\n    } catch (error) {\n      lastError = error as Error;\n      if (attempt < maxAttempts) await delay(100 * attempt);\n    }\n  }\n  throw lastError;\n}"
+            ],
+            "exercise": {
+              "title": "实现带重试的 AI Agent 调用",
+              "description": "实现带重试的 AI Agent 调用函数：\n\n1. 定义 `AgentTask` 类型\n2. 实现 `executeTask` 函数\n3. 实现 `executeBatch` 函数",
+              "starterCode": "type AgentTask = { id: string; prompt: string };\ntype AgentResult = { taskId: string; success: boolean; response?: string; attempts: number };\n\nasync function mockAICall(prompt: string): Promise<string> {\n  await new Promise(r => setTimeout(r, 100));\n  if (Math.random() < 0.3) throw new Error(\"API rate limit\");\n  return `Response to: ${prompt}`;\n}\n\nasync function executeTask(task: AgentTask, maxRetries: number = 3): Promise<AgentResult> {\n  let attempts = 0;\n  while (attempts <= maxRetries) {\n    attempts++;\n    try {\n      const response = await mockAICall(task.prompt);\n      return { taskId: task.id, success: true, response, attempts };\n    } catch (error) {\n      if (attempts > maxRetries) {\n        return { taskId: task.id, success: false, attempts };\n      }\n      await new Promise(r => setTimeout(r, 100 * Math.pow(2, attempts)));\n    }\n  }\n  return { taskId: task.id, success: false, attempts: maxRetries + 1 };\n}\n\nasync function executeBatch(tasks: AgentTask[], concurrency: number = 3): Promise<AgentResult[]> {\n  const results: AgentResult[] = [];\n  for (let i = 0; i < tasks.length; i += concurrency) {\n    const batch = tasks.slice(i, i + concurrency);\n    const batchResults = await Promise.all(batch.map(t => executeTask(t)));\n    results.push(...batchResults);\n  }\n  return results;\n}\n\nconst tasks = [{ id: \"1\", prompt: \"Hello\" }, { id: \"2\", prompt: \"World\" }];\nexecuteBatch(tasks, 2).then(results => results.forEach(r => console.log(`Task ${r.taskId}: ${r.success ? r.response : 'failed'}`)));",
+              "expectedOutput": "Task 1: Response to: Hello\nTask 2: Response to: World",
+              "hints": [
+                "使用 while 循环和 try/catch 处理重试",
+                "使用指数退避",
+                "executeBatch 中使用 Promise.all 并发执行"
+              ]
+            }
+          }
+        },
+        {
+          "id": "302",
+          "title": "类型安全的 API 调用模式",
+          "status": "pending",
+          "content": {
+            "explanation": "# 类型安全的 API 调用模式\n\n使用 TypeScript 的类型系统确保 API 调用的类型安全。\n\n## 请求/响应类型定义\n\n```typescript\ninterface ChatRequest {\n  model: string;\n  messages: Array<{ role: string; content: string }>;\n  temperature?: number;\n}\n\ninterface ChatResponse {\n  id: string;\n  choices: Array<{ message: { content: string } }>;\n}\n```\n\n## 泛型 API 客户端\n\n```typescript\nclass APIClient {\n  async request<T>(endpoint: string): Promise<T> {\n    const response = await fetch(endpoint);\n    return response.json();\n  }\n}\n```\n\n## Result 类型模式\n\n```typescript\ntype APIResult<T> =\n  | { success: true; data: T }\n  | { success: false; error: { message: string } };\n```",
+            "examples": [
+              "// 示例1：API 客户端封装\nclass OpenAIClient {\n  private baseUrl = \"https://api.openai.com/v1\";\n  constructor(private apiKey: string) {}\n\n  async chat(request: ChatRequest): Promise<ChatResponse> {\n    const response = await fetch(`${this.baseUrl}/chat/completions`, {\n      method: \"POST\",\n      headers: {\n        \"Content-Type\": \"application/json\",\n        \"Authorization\": `Bearer ${this.apiKey}`\n      },\n      body: JSON.stringify(request)\n    });\n    return response.json();\n  }\n}",
+              "// 示例2：类型守卫\ntype APIResult<T> = { success: true; data: T } | { success: false; error: string };\n\nfunction isSuccess<T>(result: APIResult<T>): result is { success: true; data: T } {\n  return result.success;\n}\n\nasync function safeRequest<T>(fn: () => Promise<T>): Promise<APIResult<T>> {\n  try {\n    const data = await fn();\n    return { success: true, data };\n  } catch (error) {\n    return { success: false, error: (error as Error).message };\n  }\n}"
+            ],
+            "exercise": {
+              "title": "构建类型安全的 AI Agent 客户端",
+              "description": "构建类型安全的 AI Agent API 客户端：\n\n1. 定义请求/响应类型\n2. 创建 APIClient 类\n3. 实现错误处理的类型守卫",
+              "starterCode": "interface ChatRequest { model: string; messages: Array<{ role: string; content: string }>; temperature?: number; }\ninterface ChatResponse { id: string; choices: Array<{ message: { content: string } }>; }\n\ntype APIResult<T> = { success: true; data: T } | { success: false; error: string };\n\nfunction isSuccess<T>(result: APIResult<T>): result is { success: true; data: T } {\n  return result.success;\n}\n\nclass AIAgentClient {\n  private baseUrl: string;\n  private apiKey: string;\n  constructor(baseUrl: string, apiKey: string) {\n    this.baseUrl = baseUrl;\n    this.apiKey = apiKey;\n  }\n\n  async chat(request: ChatRequest): Promise<APIResult<ChatResponse>> {\n    try {\n      const response = await fetch(`${this.baseUrl}/chat/completions`, {\n        method: \"POST\",\n        headers: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${this.apiKey}` },\n        body: JSON.stringify(request)\n      });\n      if (!response.ok) return { success: false, error: `HTTP ${response.status}` };\n      const data = await response.json();\n      return { success: true, data: data as ChatResponse };\n    } catch (error) {\n      return { success: false, error: (error as Error).message };\n    }\n  }\n}\n\nconst client = new AIAgentClient(\"https://api.openai.com/v1\", \"sk-key\");\nclient.chat({ model: \"gpt-4\", messages: [{ role: \"user\", content: \"Hello!\" }] }).then(result => {\n  if (isSuccess(result)) {\n    console.log(\"Response:\", result.data.choices[0].message.content);\n  } else {\n    console.error(\"Error:\", result.error);\n  }\n});",
+              "expectedOutput": "Response: Hello! How can I help you today?",
+              "hints": [
+                "使用 APIResult<T> 包装成功和失败状态",
+                "isSuccess 使用类型谓词"
+              ]
+            }
+          }
+        },
+        {
+          "id": "303",
+          "title": "错误处理与异常管理",
+          "status": "pending",
+          "content": {
+            "explanation": "# 错误处理与异常管理\n\n健壮的错误处理对 AI Agent 至关重要。\n\n## Result 类型模式\n\n```typescript\ntype Result<T, E = Error> =\n  | { ok: true; value: T }\n  | { ok: false; error: E };\n```\n\n## 自定义错误类\n\n```typescript\nclass AIError extends Error {\n  constructor(message: string, public code: string) {\n    super(message);\n    this.name = \"AIError\";\n  }\n}\n```\n\n## 熔断器模式\n\n```typescript\nclass CircuitBreaker {\n  private failures = 0;\n  private state: \"closed\" | \"open\" = \"closed\";\n  \n  async execute<T>(fn: () => Promise<T>): Promise<T> {\n    if (this.state === \"open\") throw new Error(\"Circuit open\");\n    try {\n      const result = await fn();\n      this.failures = 0;\n      return result;\n    } catch {\n      this.failures++;\n      if (this.failures >= 3) this.state = \"open\";\n      throw error;\n    }\n  }\n}\n```",
+            "examples": [
+              "// 示例1：完整的错误处理策略\nenum ErrorCode {\n  RATE_LIMIT = \"RATE_LIMIT\",\n  AUTH_ERROR = \"AUTH_ERROR\",\n  API_ERROR = \"API_ERROR\"\n}\n\nclass AgentError extends Error {\n  constructor(message: string, public code: ErrorCode, public recoverable: boolean = false) {\n    super(message);\n    this.name = \"AgentError\";\n  }\n}\n\nasync function handleAgentError(error: unknown): Promise<string> {\n  if (error instanceof AgentError) {\n    return recoverable ? `Recoverable: ${message}` : `Fatal: ${message}`;\n  }\n  return `Unexpected: ${(error as Error).message}`;\n}",
+              "// 示例2：验证与错误聚合\ntype ValidationResult<T> = { valid: true; data: T } | { valid: false; errors: string[] };\n\nfunction validateConfig(config: Record<string, unknown>): ValidationResult<AgentConfig> {\n  const errors: string[] = [];\n  if (!config.name) errors.push(\"Name is required\");\n  if (!config.apiKey) errors.push(\"API key is required\");\n  return errors.length > 0 ? { valid: false, errors } : { valid: true, data: config as AgentConfig };\n}"
+            ],
+            "exercise": {
+              "title": "实现 AI Agent 错误处理系统",
+              "description": "实现错误处理系统：\n\n1. 定义错误代码枚举和 AgentError 类\n2. 实现验证函数\n3. 实现带熔断器的执行函数",
+              "starterCode": "enum ErrorCode { VALIDATION_ERROR = \"VALIDATION\", RATE_LIMIT = \"RATE_LIMIT\", API_ERROR = \"API_ERROR\" }\n\nclass AgentError extends Error {\n  constructor(message: string, public code: ErrorCode, public recoverable: boolean = false) {\n    super(message);\n    this.name = \"AgentError\";\n  }\n}\n\ntype ValidationResult<T> = { valid: true; data: T } | { valid: false; errors: string[] };\n\nfunction validateAgentConfig(config: Record<string, unknown>): ValidationResult<AgentConfig> {\n  const errors: string[] = [];\n  if (!config.name || typeof config.name !== \"string\") errors.push(\"Name is required\");\n  if (!config.apiKey || typeof config.apiKey !== \"string\") errors.push(\"API key is required\");\n  return errors.length > 0 ? { valid: false, errors } : { valid: true, data: config as AgentConfig };\n}\n\nclass CircuitBreaker {\n  private failures = 0;\n  private state: \"closed\" | \"open\" = \"closed\";\n  private readonly threshold = 3;\n  \n  async execute<T>(fn: () => Promise<T>): Promise<T> {\n    if (this.state === \"open\") throw new AgentError(\"Circuit open\", ErrorCode.API_ERROR, true);\n    try {\n      const result = await fn();\n      this.failures = 0;\n      return result;\n    } catch (error) {\n      this.failures++;\n      if (this.failures >= this.threshold) this.state = \"open\";\n      throw error;\n    }\n  }\n}\n\nconst breaker = new CircuitBreaker();\nconst config = { name: \"Test\", apiKey: \"sk-123\" };\nconst validation = validateAgentConfig(config);\nconsole.log(validation.valid ? \"Config valid\" : validation.errors);",
+              "expectedOutput": "Config valid",
+              "hints": [
+                "AgentError 继承 Error 类",
+                "validateAgentConfig 返回联合类型"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "AI Agent 开发实战",
+      "topics": [
+        {
+          "id": "401",
+          "title": "OpenAI API 类型安全集成",
+          "status": "pending",
+          "content": {
+            "explanation": "# OpenAI API 类型安全集成\n\nOpenAI 官方提供了完整的 TypeScript 类型定义。\n\n## 安装官方 SDK\n\n```bash\nnpm install openai\n```\n\n## 使用官方类型\n\n```typescript\nimport OpenAI from \"openai\";\n\nconst client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });\n\nconst response = await client.chat.completions.create({\n  model: \"gpt-4\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});\n\n// 完全类型安全\nconst content = response.choices[0].message.content;\n```\n\n## 自定义类型扩展\n\n```typescript\ninterface CustomChatCompletion {\n  id: string;\n  choices: Array<{ message: { content: string }; usage: { total_tokens: number } }>;\n}\n```",
+            "examples": [
+              "// 示例1：完整的 OpenAI 客户端封装\nimport OpenAI from \"openai\";\n\ninterface ChatOptions {\n  model?: \"gpt-4\" | \"gpt-4-turbo\" | \"gpt-3.5-turbo\";\n  temperature?: number;\n  maxTokens?: number;\n}\n\nclass OpenAIAgent {\n  private client: OpenAI;\n  \n  constructor(apiKey: string) {\n    this.client = new OpenAI({ apiKey });\n  }\n\n  async chat(messages: Array<{ role: string; content: string }>, options: ChatOptions = {}): Promise<string> {\n    const response = await this.client.chat.completions.create({\n      model: options.model || \"gpt-3.5-turbo\",\n      messages,\n      temperature: options.temperature,\n      max_tokens: options.maxTokens\n    });\n    return response.choices[0].message.content || \"\";\n  }\n}",
+              "// 示例2：流式响应处理\nasync function* streamChat(client: OpenAI, prompt: string): AsyncGenerator<string> {\n  const stream = await client.chat.completions.create({\n    model: \"gpt-4\",\n    messages: [{ role: \"user\", content: prompt }],\n    stream: true\n  });\n  \n  for await (const chunk of stream) {\n    const content = chunk.choices[0]?.delta?.content;\n    if (content) yield content;\n  }\n}"
+            ],
+            "exercise": {
+              "title": "实现类型安全的 OpenAI 客户端",
+              "description": "实现类型安全的 OpenAI 客户端：\n\n1. 定义聊天选项接口\n2. 实现 chat 方法\n3. 添加流式响应支持",
+              "starterCode": "import OpenAI from \"openai\";\n\ninterface ChatOptions {\n  model?: \"gpt-4\" | \"gpt-4-turbo\" | \"gpt-3.5-turbo\";\n  temperature?: number;\n  maxTokens?: number;\n}\n\nclass OpenAIAgent {\n  private client: OpenAI;\n  \n  constructor(apiKey: string) {\n    this.client = new OpenAI({ apiKey });\n  }\n\n  async chat(messages: Array<{ role: \"user\" | \"assistant\" | \"system\"; content: string }>, options: ChatOptions = {}): Promise<string> {\n    const response = await this.client.chat.completions.create({\n      model: options.model || \"gpt-3.5-turbo\",\n      messages,\n      temperature: options.temperature,\n      max_tokens: options.maxTokens\n    });\n    return response.choices[0]?.message?.content || \"\";\n  }\n\n  async *streamChat(prompt: string): AsyncGenerator<string> {\n    const stream = await this.client.chat.completions.create({\n      model: \"gpt-3.5-turbo\",\n      messages: [{ role: \"user\", content: prompt }],\n      stream: true\n    });\n    \n    for await (const chunk of stream) {\n      const content = chunk.choices[0]?.delta?.content;\n      if (content) yield content;\n    }\n  }\n}\n\n// 测试\nconst agent = new OpenAIAgent(\"sk-key\");\nagent.chat([{ role: \"user\", content: \"Hello!\" }]).then(console.log);\n\n(async () => {\n  const stream = agent.streamChat(\"Tell me a story\");\n  for await (const chunk of stream) {\n    process.stdout.write(chunk);\n  }\n})();",
+              "expectedOutput": "Hello! How can I assist you today?",
+              "hints": [
+                "使用 OpenAI 官方 SDK",
+                "chat 返回 Promise<string>",
+                "streamChat 返回 AsyncGenerator<string>"
+              ]
+            }
+          }
+        },
+        {
+          "id": "402",
+          "title": "构建类型安全的 Agent 架构",
+          "status": "pending",
+          "content": {
+            "explanation": "# 构建类型安全的 Agent 架构\n\n使用 TypeScript 构建可维护的 AI Agent 系统。\n\n## 核心接口设计\n\n```typescript\ninterface Agent<TInput, TOutput> {\n  process(input: TInput): Promise<TOutput>;\n  getMetadata(): AgentMetadata;\n}\n\ninterface AgentMetadata {\n  name: string;\n  version: string;\n  capabilities: string[];\n}\n```\n\n## 组合多个 Agent\n\n```typescript\nclass AgentPipeline<T> {\n  private agents: Agent<unknown, unknown>[] = [];\n  \n  addAgent<U, V>(agent: Agent<U, V>): AgentPipeline<T> {\n    this.agents.push(agent);\n    return this;\n  }\n}\n```",
+            "examples": [
+              "// 示例1：完整的 Agent 基类\ninterface AgentContext {\n  requestId: string;\n  userId: string;\n  timestamp: number;\n}\n\nabstract class BaseAgent<I, O> {\n  protected abstract process(input: I): Promise<O>;\n  \n  async execute(input: I, context: AgentContext): Promise<O> {\n    console.log(`[${context.requestId}] Starting ${this.constructor.name}`);\n    const result = await this.process(input);\n    console.log(`[${context.requestId}] Completed`);\n    return result;\n  }\n}",
+              "// 示例2：Agent 工厂\nclass AgentFactory {\n  private static agents = new Map<string, () => Agent<unknown, unknown>>();\n  \n  static register<T extends Agent<unknown, unknown>>(name: string, factory: () => T): void {\n    this.agents.set(name, factory);\n  }\n  \n  static create(name: string): Agent<unknown, unknown> {\n    const factory = this.agents.get(name);\n    if (!factory) throw new Error(`Agent ${name} not found`);\n    return factory();\n  }\n}"
+            ],
+            "exercise": {
+              "title": "构建 Agent 编排系统",
+              "description": "实现 Agent 编排系统：\n\n1. 定义 Agent 接口\n2. 实现具体 Agent\n3. 实现 Agent 调度器",
+              "starterCode": "interface Agent<I, O> {\n  name: string;\n  process(input: I): Promise<O>;\n}\n\nclass TextAgent implements Agent<string, string> {\n  name = \"TextAgent\";\n  async process(input: string): Promise<string> {\n    return input.toUpperCase();\n  }\n}\n\nclass SummaryAgent implements Agent<string, string> {\n  name = \"SummaryAgent\";\n  async process(input: string): Promise<string> {\n    return `Summary: ${input.slice(0, 50)}...`;\n  }\n}\n\nclass AgentScheduler<I, O> {\n  private agents: Agent<I, O>[] = [];\n  \n  addAgent(agent: Agent<I, O>): void {\n    this.agents.push(agent);\n  }\n  \n  async execute(input: I): Promise<O[]> {\n    return Promise.all(this.agents.map(a => a.process(input)));\n  }\n}\n\nconst scheduler = new AgentScheduler<string, string>();\nscheduler.addAgent(new TextAgent());\nscheduler.addAgent(new SummaryAgent());\n\nscheduler.execute(\"hello world\").then(results => {\n  results.forEach((r, i) => console.log(`Agent ${i}: ${r}`));\n});",
+              "expectedOutput": "Agent 0: HELLO WORLD\nAgent 1: Summary: hello world...",
+              "hints": [
+                "Agent<I, O> 使用泛型定义输入输出类型",
+                "调度器使用 Promise.all 并行执行"
+              ]
+            }
+          }
+        },
+        {
+          "id": "403",
+          "title": "上下文管理与流式响应",
+          "status": "pending",
+          "content": {
+            "explanation": "# 上下文管理与流式响应\n\nAI Agent 需要管理对话上下文和处理流式响应。\n\n## 上下文管理\n\n```typescript\ninterface ConversationContext {\n  id: string;\n  messages: Message[];\n  metadata: Record<string, unknown>;\n  createdAt: Date;\n}\n\nclass ContextManager {\n  private contexts = new Map<string, ConversationContext>();\n  \n  createContext(id: string): ConversationContext {\n    const context: ConversationContext = {\n      id,\n      messages: [],\n      metadata: {},\n      createdAt: new Date()\n    };\n    this.contexts.set(id, context);\n    return context;\n  }\n}\n```\n\n## 流式响应\n\n```typescript\nasync function* streamResponse(prompt: string): AsyncGenerator<string> {\n  const response = await fetch(\"https://api.openai.com/chat/completions\", {\n    method: \"POST\",\n    body: JSON.stringify({ model: \"gpt-4\", messages: [{ role: \"user\", content: prompt }], stream: true })\n  });\n  \n  // 处理流式数据\n}\n```",
+            "examples": [
+              "// 示例1：完整的上下文管理\ninterface Message {\n  role: \"user\" | \"assistant\" | \"system\";\n  content: string;\n  timestamp: number;\n}\n\nclass ConversationManager {\n  private conversations = new Map<string, Message[]>();\n  private readonly maxMessages = 20;\n  \n  addMessage(conversationId: string, message: Message): void {\n    const messages = this.conversations.get(conversationId) || [];\n    messages.push(message);\n    if (messages.length > this.maxMessages) {\n      messages.shift();\n    }\n    this.conversations.set(conversationId, messages);\n  }\n  \n  getHistory(conversationId: string): Message[] {\n    return this.conversations.get(conversationId) || [];\n  }\n\n  clear(conversationId: string): void {\n    this.conversations.delete(conversationId);\n  }\n}",
+              "// 示例2：带 token 计数的上下文\nclass TokenAwareContext {\n  private messages: Message[] = [];\n  private tokenCount = 0;\n  private readonly maxTokens = 4000;\n  \n  addMessage(role: Message[\"role\"], content: string): void {\n    const newTokens = this.estimateTokens(content);\n    while (this.tokenCount + newTokens > this.maxTokens && this.messages.length > 0) {\n      const removed = this.messages.shift();\n      this.tokenCount -= this.estimateTokens(removed.content);\n    }\n    this.messages.push({ role, content, timestamp: Date.now() });\n    this.tokenCount += newTokens;\n  }\n  \n  private estimateTokens(text: string): number {\n    return text.split(/\\s+/).length * 1.3;\n  }\n}"
+            ],
+            "exercise": {
+              "title": "实现对话上下文管理",
+              "description": "实现对话上下文管理系统：\n\n1. 定义 Message 和 Conversation 接口\n2. 实现 ConversationManager 类\n3. 添加 token 计数和自动截断功能",
+              "starterCode": "interface Message {\n  role: \"user\" | \"assistant\" | \"system\";\n  content: string;\n  timestamp: number;\n}\n\ninterface Conversation {\n  id: string;\n  messages: Message[];\n  createdAt: Date;\n}\n\nclass ConversationManager {\n  private conversations = new Map<string, Conversation>();\n  private readonly maxTokens = 4000;\n  \n  createConversation(id: string): Conversation {\n    const conversation: Conversation = {\n      id,\n      messages: [],\n      createdAt: new Date()\n    };\n    this.conversations.set(id, conversation);\n    return conversation;\n  }\n\n  addMessage(conversationId: string, role: Message[\"role\"], content: string): void {\n    const conv = this.conversations.get(conversationId);\n    if (!conv) return;\n    \n    const message: Message = { role, content, timestamp: Date.now() };\n    conv.messages.push(message);\n    this.pruneIfNeeded(conversationId);\n  }\n\n  private pruneIfNeeded(conversationId: string): void {\n    const conv = this.conversations.get(conversationId);\n    if (!conv) return;\n    \n    while (this.estimateTokens(conv.messages) > this.maxTokens && conv.messages.length > 1) {\n      conv.messages.shift();\n    }\n  }\n\n  private estimateTokens(messages: Message[]): number {\n    return messages.reduce((sum, m) => sum + m.content.split(/\\s+/).length, 0);\n  }\n\n  getMessages(conversationId: string): Message[] {\n    return this.conversations.get(conversationId)?.messages || [];\n  }\n}\n\nconst manager = new ConversationManager();\nconst conv = manager.createConversation(\"conv-1\");\nmanager.addMessage(\"conv-1\", \"system\", \"You are a helpful assistant.\");\nmanager.addMessage(\"conv-1\", \"user\", \"Hello!\");\nmanager.addMessage(\"conv-1\", \"assistant\", \"Hi there!\");\nconsole.log(manager.getMessages(\"conv-1\"));",
+              "expectedOutput": "[ { role: 'system', content: 'You are a helpful assistant.', timestamp: ... }, ... ]",
+              "hints": [
+                "使用 Map 存储对话",
+                "addMessage 添加消息并检查 token 限制",
+                "pruneIfNeeded 移除旧消息"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "工程化与最佳实践",
+      "topics": [
+        {
+          "id": "501",
+          "title": "模块系统与命名空间",
+          "status": "pending",
+          "content": {
+            "explanation": "# 模块系统与命名空间\n\nTypeScript 使用 ES Modules 作为主要模块系统。\n\n## 导出与导入\n\n```typescript\n// types.ts\nexport interface AgentConfig {\n  name: string;\n  model: string;\n}\n\nexport type ModelType = \"gpt-4\" | \"claude\";\n\n// agent.ts\nimport { AgentConfig, ModelType } from \"./types\";\n\nexport class Agent {\n  constructor(private config: AgentConfig) {}\n}\n```\n\n## 默认导出\n\n```typescript\nexport default class Agent { ... }\n\nimport Agent from \"./agent\";\n```\n\n## 命名空间\n\n```typescript\nnamespace AI {\n  export interface Agent { ... }\n  export class ChatAgent implements Agent { ... }\n}\n```",
+            "examples": [
+              "// 示例1：模块组织\n// src/agents/types.ts\nexport interface LLMConfig {\n  model: string;\n  temperature: number;\n  maxTokens: number;\n}\n\nexport interface AgentResult {\n  success: boolean;\n  content: string;\n  tokens: number;\n}\n\n// src/agents/base.ts\nimport { LLMConfig, AgentResult } from \"./types\";\n\nexport abstract class BaseAgent {\n  protected config: LLMConfig;\n  \n  constructor(config: LLMConfig) {\n    this.config = config;\n  }\n  \n  abstract execute(input: string): Promise<AgentResult>;\n}",
+              "// 示例2：重新导出\n// src/index.ts\nexport { BaseAgent } from \"./agents/base\";\nexport { LLMConfig, AgentResult } from \"./agents/types\";\nexport * from \"./utils/logger\";\n\n// 使用\nimport { BaseAgent, AgentResult, log } from \"./src\";\n"
+            ],
+            "exercise": {
+              "title": "组织项目模块结构",
+              "description": "组织一个 AI Agent 项目的模块结构：\n\n1. 创建 types.ts 导出公共类型\n2. 创建 agent.ts 定义 Agent 类\n3. 创建 index.ts 统一导出",
+              "starterCode": "// src/types.ts\nexport interface AgentConfig {\n  name: string;\n  model: string;\n  temperature?: number;\n}\n\nexport type AgentResult = {\n  success: boolean;\n  content: string;\n  error?: string;\n};\n\n// src/agent.ts\nimport { AgentConfig, AgentResult } from \"./types\";\n\nexport class Agent {\n  private config: AgentConfig;\n  \n  constructor(config: AgentConfig) {\n    this.config = config;\n  }\n  \n  async execute(input: string): Promise<AgentResult> {\n    return { success: true, content: `[${this.config.model}] ${input}` };\n  }\n}\n\n// src/index.ts\nexport { Agent } from \"./agent\";\nexport * from \"./types\";\n\n// main.ts\nimport { Agent, AgentConfig, AgentResult } from \"./src\";\n\nconst config: AgentConfig = { name: \"Test\", model: \"GPT-4\" };\nconst agent = new Agent(config);\nagent.execute(\"Hello\").then(console.log);",
+              "expectedOutput": "{ success: true, content: '[GPT-4] Hello' }",
+              "hints": [
+                "使用 export 导出类型和类",
+                "import 使用 { } 解构导入",
+                "index.ts 统一导出"
+              ]
+            }
+          }
+        },
+        {
+          "id": "502",
+          "title": "类型定义文件与第三方库",
+          "status": "pending",
+          "content": {
+            "explanation": "# 类型定义文件与第三方库\n\nTypeScript 使用声明文件（.d.ts）描述 JavaScript 库的类型。\n\n## 使用类型定义\n\n```bash\n# 安装类型定义\nnpm install --save-dev @types/node\nnpm install --save-dev @types/openai\n```\n\n## 查找类型定义\n\n- DefinitelyTyped：https://github.com/DefinitelyTyped/DefinitelyTyped\n- 直接在 npm 包中（package.json 包含 types 字段）\n- 在线搜索：https://www.typescriptlang.org/dt/search\n\n## 编写类型声明\n\n```typescript\n// my-library.d.ts\ndeclare module \"my-library\" {\n  interface Config {\n    apiKey: string;\n    model: string;\n  }\n  \n  export function createAgent(config: Config): Agent;\n  export interface Agent {\n    execute(input: string): Promise<string>;\n  }\n}\n```",
+            "examples": [
+              "// 示例1：使用第三方库类型\nimport OpenAI from \"openai\";\n\n// 完全类型安全的 API\nconst client = new OpenAI();\n\nconst completion = await client.chat.completions.create({\n  model: \"gpt-4\",\n  messages: [{ role: \"user\", content: \"Hello!\" }]\n});\n\n// 类型推断\nconst content: string = completion.choices[0].message.content;\n\n// 示例2：扩展第三方类型\nimport OpenAI from \"openai\";\n\n// 扩展接口\ndeclare module \"openai\" {\n  interface Chat {\n    customMethod(): void;\n  }\n}",
+              "// 示例3：处理缺少类型的库\ndeclare module \"some-lib\" {\n  interface SomeLibConfig {\n    apiKey: string;\n    endpoint?: string;\n  }\n  \n  export function init(config: SomeLibConfig): SomeLibInstance;\n  \n  interface SomeLibInstance {\n    query(input: string): Promise<string>;\n  }\n}\n\n// 使用\nimport { init } from \"some-lib\";\n\nconst lib = init({ apiKey: \"key\" });\nlib.query(\"test\").then(console.log);\n"
+            ],
+            "exercise": {
+              "title": "使用和扩展第三方库类型",
+              "description": "学习使用和扩展第三方库类型：\n\n1. 安装并使用 openai 类型\n2. 扩展模块声明\n3. 处理缺少类型的库",
+              "starterCode": "// 1. 使用 openai 官方类型（假设已安装）\n// import OpenAI from \"openai\";\n\n// 2. 扩展 openai 模块类型\ndeclare module \"openai\" {\n  interface Chat {\n    /** 自定义方法 */\n    customExecute(prompt: string): Promise<string>;\n  }\n}\n\n// 3. 为没有类型的库创建声明\ndeclare module \"legacy-lib\" {\n  interface LegacyConfig {\n    apiKey: string;\n    timeout: number;\n  }\n  \n  export function createAgent(config: LegacyConfig): LegacyAgent;\n  \n  interface LegacyAgent {\n    run(input: string): Promise<string>;\n    reset(): void;\n  }\n}\n\n// 使用示例（实际运行时需要安装对应库）\n/*\nconst client = new OpenAI();\nconst completion = await client.chat.completions.create({\n  model: \"gpt-4\",\n  messages: [{ role: \"user\", content: \"Hello\" }]\n});\nconsole.log(completion.choices[0].message.content);\n\nconst lib = createAgent({ apiKey: \"key\", timeout: 30 });\nlib.run(\"test\").then(console.log);\n*/\n\nconsole.log(\"Type declarations loaded successfully!\");",
+              "expectedOutput": "Type declarations loaded successfully!",
+              "hints": [
+                "使用 declare module 扩展第三方模块类型",
+                "创建 .d.ts 文件或在使用文件中直接声明",
+                "类型声明不会影响运行时"
+              ]
+            }
+          }
+        },
+        {
+          "id": "503",
+          "title": "代码组织与项目结构",
+          "status": "pending",
+          "content": {
+            "explanation": "# 代码组织与项目结构\n\n良好的项目结构是大型 AI Agent 系统的基础。\n\n## 推荐的项目结构\n\n```\nsrc/\n├── agents/           # Agent 实现\n│   ├── base/         # 基类\n│   ├── llm/          # LLM Agent\n│   └── chat/         # Chat Agent\n├── clients/          # API 客户端\n│   ├── openai/\n│   └── anthropic/\n├── core/             # 核心功能\n│   ├── context/\n│   └── pipeline/\n├── types/            # 类型定义\n│   ├── agent.ts\n│   └── api.ts\n├── utils/            # 工具函数\n│   ├── logger.ts\n│   └── validator.ts\n├── config/           # 配置\n│   └── index.ts\n└── index.ts          # 入口文件\n```\n\n## 最佳实践\n\n1. **单一职责**：每个文件只做一件事\n2. ** barrel 文件**：使用 index.ts 统一导出\n3. **相对导入**：同一模块内使用相对导入\n4. **绝对导入**：跨模块使用路径别名\n\n## tsconfig.json 配置\n\n```json\n{\n  \"compilerOptions\": {\n    \"baseUrl\": \".\",\n    \"paths\": {\n      \"@/*\": [\"src/*\"],\n      \"@agents/*\": [\"src/agents/*\"]\n    }\n  }\n}\n```",
+            "examples": [
+              "// 示例1：barrel 文件\n// src/agents/index.ts\nexport { BaseAgent } from \"./base\";\nexport { LLMAgent } from \"./llm\";\nexport { ChatAgent } from \"./chat\";\n\n// src/index.ts\nexport * from \"./agents\";\nexport * from \"./clients\";\nexport * from \"./types\";\n\n// 使用\nimport { LLMAgent, ChatAgent } from \"./src\";",
+              "// 示例2：路径别名配置\n// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"baseUrl\": \".\",\n    \"paths\": {\n      \"@/*\": [\"src/*\"],\n      \"@agents/*\": [\"src/agents/*\"],\n      \"@utils/*\": [\"src/utils/*\"]\n    }\n  }\n}\n\n// 使用\nimport { Logger } from \"@utils/logger\";\nimport { AgentConfig } from \"@agents/types\";\n"
+            ],
+            "exercise": {
+              "title": "设计 AI Agent 项目结构",
+              "description": "设计一个完整的 AI Agent 项目结构：\n\n1. 创建目录结构\n2. 实现 barrel 文件\n3. 配置路径别名",
+              "starterCode": "/*\n项目结构：\nsrc/\n├── agents/\n│   ├── base/\n│   │   └── BaseAgent.ts\n│   ├── llm/\n│   │   └── LLMAgent.ts\n│   └── index.ts\n├── types/\n│   └── index.ts\n├── utils/\n│   └── index.ts\n├── config/\n│   └── index.ts\n└── index.ts\n*/\n\n// src/types/index.ts\nexport interface AgentConfig {\n  name: string;\n  model: string;\n}\n\nexport interface AgentResult {\n  success: boolean;\n  content: string;\n}\n\n// src/agents/base/BaseAgent.ts\nexport abstract class BaseAgent {\n  abstract execute(input: string): Promise<AgentResult>;\n}\n\n// src/agents/llm/LLMAgent.ts\nimport { BaseAgent } from \"../base/BaseAgent\";\nimport { AgentConfig, AgentResult } from \"../../types\";\n\nexport class LLMAgent extends BaseAgent {\n  constructor(private config: AgentConfig) {\n    super();\n  }\n  \n  async execute(input: string): Promise<AgentResult> {\n    return { success: true, content: `[${this.config.model}] ${input}` };\n  }\n}\n\n// src/agents/index.ts (barrel)\nexport { BaseAgent } from \"./base/BaseAgent\";\nexport { LLMAgent } from \"./llm/LLMAgent\";\n\n// src/index.ts\nexport { BaseAgent, LLMAgent } from \"./agents\";\nexport * from \"./types\";\n\n// 使用\nimport { LLMAgent, AgentConfig } from \"./src\";\n\nconst config: AgentConfig = { name: \"MyAgent\", model: \"GPT-4\" };\nconst agent = new LLMAgent(config);\nagent.execute(\"Hello\").then(console.log);",
+              "expectedOutput": "{ success: true, content: '[GPT-4] Hello' }",
+              "hints": [
+                "使用 barrel 文件 (index.ts) 统一导出",
+                "相对导入使用 ../ 或 ../../",
+                "配置 paths 别名简化导入"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

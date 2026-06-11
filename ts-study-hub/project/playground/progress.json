@@ -1,0 +1,90 @@
+{
+  "summary": {
+    "total": 11,
+    "completed": 1
+  },
+  "modules": [
+    {
+      "items": [
+        {
+          "id": "101",
+          "title": "TypeScript 环境搭建与基本类型",
+          "status": "done",
+          "statusText": "已完成"
+        },
+        {
+          "id": "102",
+          "title": "接口与类型别名",
+          "status": "pending",
+          "statusText": "未学习"
+        },
+        {
+          "id": "103",
+          "title": "联合类型与交叉类型",
+          "status": "pending",
+          "statusText": "未学习"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "id": "201",
+          "title": "类与继承",
+          "status": "pending",
+          "statusText": "未学习"
+        },
+        {
+          "id": "202",
+          "title": "访问修饰符与抽象类",
+          "status": "pending",
+          "statusText": "未学习"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "id": "301",
+          "title": "泛型基础",
+          "status": "pending",
+          "statusText": "未学习"
+        },
+        {
+          "id": "302",
+          "title": "泛型约束与条件类型",
+          "status": "pending",
+          "statusText": "未学习"
+        },
+        {
+          "id": "303",
+          "title": "映射类型与工具类型",
+          "status": "pending",
+          "statusText": "未学习"
+        },
+        {
+          "id": "304",
+          "title": "类型推断与类型断言",
+          "status": "pending",
+          "statusText": "未学习"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "id": "401",
+          "title": "TypeScript 项目配置",
+          "status": "pending",
+          "statusText": "未学习"
+        },
+        {
+          "id": "402",
+          "title": "React + TypeScript 实战",
+          "status": "pending",
+          "statusText": "未学习"
+        }
+      ]
+    }
+  ]
+}
