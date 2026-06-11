@@ -1,12 +1,11 @@
 # TS-Study-Hub
 
-AI 驱动的 TypeScript 交互式学习系统——以 TRAE SOLO 为决策中枢，以浏览器前端为产品界面，三者构成一个完整的 Skill 产品。
-
+AI 驱动的 TypeScript 交互式学习系统
 ## 这是什么
 
-TS-Study-Hub 是一个 TRAE Skill，但它不是一段 prompt，而是一个完整的三层系统：
+TS-Study-Hub 是一个 Skill，但它不是一段 prompt，而是一个完整的三层系统：
 
-- **TRAE SOLO（AI 决策层）**：学习者画像分析、教学大纲生成、代码检查、进度管理
+- **AI 决策层**：学习者画像分析、教学大纲生成、代码检查、进度管理
 - **Express 服务器（数据管道层）**：REST API + JSON 文件持久化，桥接 AI 与前端
 - **浏览器前端（产品 UI 层）**：Monaco Editor 在线编码 + TypeScript 浏览器端编译 + 进度仪表盘
 
@@ -27,7 +26,7 @@ curl http://localhost:3000/health
 # → {"status":"ok"}
 ```
 
-浏览器打开 `http://localhost:3000`，在 TRAE 中说：
+浏览器打开 `http://localhost:3000`：
 
 > "学习 TypeScript"
 
@@ -37,7 +36,7 @@ AI 会自动启动四阶段教学流程：采集画像 → 设计大纲 → 生�
 
 ### 第一阶段：学习者画像
 
-在 TRAE 中输入 `学习 TypeScript`，AI 会通过 5 个问题了解你：
+输入 `学习 TypeScript`，AI 会通过 5 个问题了解你：
 
 - TypeScript 水平（零基础 / 有 JS 经验 / 想深入 / 想系统化）
 - 学习目标（工作需要 / 个人兴趣 / 面试准备）
@@ -59,7 +58,7 @@ AI 根据画像生成模块框架，展示给你确认。你可以增删模块�
 
 ### 第四阶段：交互学习
 
-浏览器左侧显示学习资料（Markdown 渲染），右侧 Monaco Editor 在线编码。写完代码点运行，浏览器端直接编译执行。完成后在 TRAE 中说"检查代码"，AI 读取你的代码比对预期输出，给出反馈。通过后自动标记完成、推进下一课。
+浏览器左侧显示学习资料（Markdown 渲染），右侧 Monaco Editor 在线编码。写完代码点运行，浏览器端直接编译执行。完成后说"检查代码"，AI 读取你的代码比对预期输出，给出反馈。通过后自动标记完成、推进下一课。
 
 ## 学习指令
 
