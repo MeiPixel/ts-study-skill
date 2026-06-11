@@ -105,19 +105,30 @@ After confirmation, **generate complete content for all topics** and save to `pl
 
 **Content Structure Requirements:**
 
-Each topic must include:
+Each topic must include a `content` object containing the following fields:
 
-1. **explanation** (string, Markdown format)
+```
+topic: {
+  id, title, status,
+  content: {
+    explanation,
+    examples,
+    exercise
+  }
+}
+```
+
+1. **content.explanation** (string, Markdown format)
    - Concept explanation in plain language
    - Key points as bullet lists
    - Subheadings for organization
 
-2. **examples** (array of strings)
+2. **content.examples** (array of strings)
    - 2-3 code examples
    - Progress from simple to complex
    - Each example has explanatory comments
 
-3. **exercise** (object)
+3. **content.exercise** (object)
    - `title`: Exercise title
    - `description`: Detailed task description
    - `starterCode`: Code template loaded into editor
@@ -127,6 +138,8 @@ Each topic must include:
 **Complete JSON Structure:**
 
 For detailed schema, see `references/outline-schema.md`.
+
+**CRITICAL**: `explanation`, `examples`, `exercise` must be nested inside the `content` object. Do NOT place them directly on the topic.
 
 **Save the outline:**
 

@@ -64,20 +64,22 @@ Individual learning topic with complete content.
   "id": "101",
   "title": "原始类型 (string, number, boolean)",
   "status": "pending",
-  "explanation": "## 概念讲解\n\n详细的概念解释...",
-  "examples": [
-    "// 示例1：基本用法\nlet name: string = 'TypeScript';",
-    "// 示例2：实际应用\nfunction greet(name: string): string { return `Hello, ${name}`; }"
-  ],
-  "exercise": {
-    "title": "练习：声明基本类型变量",
-    "description": "请声明三个变量...",
-    "starterCode": "// 在下方声明变量\n\n\n// 打印变量\nconsole.log(name, age, isStudent);",
-    "expectedOutput": "TypeScript 18 true",
-    "hints": [
-      "使用 let 或 const 声明变量",
-      "类型注解格式：变量名: 类型 = 值"
-    ]
+  "content": {
+    "explanation": "## 概念讲解\n\n详细的概念解释...",
+    "examples": [
+      "// 示例1：基本用法\nlet name: string = 'TypeScript';",
+      "// 示例2：实际应用\nfunction greet(name: string): string { return `Hello, ${name}`; }"
+    ],
+    "exercise": {
+      "title": "练习：声明基本类型变量",
+      "description": "请声明三个变量...",
+      "starterCode": "// 在下方声明变量\n\n\n// 打印变量\nconsole.log(name, age, isStudent);",
+      "expectedOutput": "TypeScript 18 true",
+      "hints": [
+        "使用 let 或 const 声明变量",
+        "类型注解格式：变量名: 类型 = 值"
+      ]
+    }
   }
 }
 ```
@@ -89,9 +91,10 @@ Individual learning topic with complete content.
 | `id` | string | Yes | Unique topic identifier (e.g., "101", "201") |
 | `title` | string | Yes | Topic display name |
 | `status` | string | Yes | "pending", "done", or "note" |
-| `explanation` | string | Yes | Markdown-formatted concept explanation |
-| `examples` | array | Yes | Array of 2-3 code examples |
-| `exercise` | object | Yes | Exercise object (see below) |
+| `content` | object | Yes | Content object containing explanation, examples, exercise |
+| `content.explanation` | string | Yes | Markdown-formatted concept explanation |
+| `content.examples` | array | Yes | Array of 2-3 code examples |
+| `content.exercise` | object | Yes | Exercise object (see below) |
 
 ### Status Values
 
