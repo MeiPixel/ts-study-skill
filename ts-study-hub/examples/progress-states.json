@@ -8,11 +8,11 @@
       {
         "name": "第一章：基础类型",
         "items": [
-          { "id": 101, "title": "环境搭建 & Hello World", "done": false },
-          { "id": 102, "title": "原始类型 (string, number)", "done": false },
-          { "id": 103, "title": "数组与元组", "done": false },
-          { "id": 104, "title": "枚举类型", "done": false },
-          { "id": 105, "title": "any 与 unknown", "done": false }
+          { "id": "101", "title": "环境搭建 & Hello World", "status": "pending", "statusText": "未学习" },
+          { "id": "102", "title": "原始类型 (string, number)", "status": "pending", "statusText": "未学习" },
+          { "id": "103", "title": "数组与元组", "status": "pending", "statusText": "未学习" },
+          { "id": "104", "title": "枚举类型", "status": "pending", "statusText": "未学习" },
+          { "id": "105", "title": "any 与 unknown", "status": "pending", "statusText": "未学习" }
         ]
       }
     ]
@@ -26,11 +26,11 @@
       {
         "name": "第一章：基础类型",
         "items": [
-          { "id": 101, "title": "环境搭建 & Hello World", "done": true },
-          { "id": 102, "title": "原始类型 (string, number)", "done": true },
-          { "id": 103, "title": "数组与元组", "done": false },
-          { "id": 104, "title": "枚举类型", "done": false },
-          { "id": 105, "title": "any 与 unknown", "done": false }
+          { "id": "101", "title": "环境搭建 & Hello World", "status": "done", "statusText": "已完成" },
+          { "id": "102", "title": "原始类型 (string, number)", "status": "done", "statusText": "已完成" },
+          { "id": "103", "title": "数组与元组", "status": "pending", "statusText": "未学习" },
+          { "id": "104", "title": "枚举类型", "status": "pending", "statusText": "未学习" },
+          { "id": "105", "title": "any 与 unknown", "status": "pending", "statusText": "未学习" }
         ]
       }
     ]
@@ -44,20 +44,20 @@
       {
         "name": "第一章：基础类型",
         "items": [
-          { "id": 101, "title": "环境搭建 & Hello World", "done": true },
-          { "id": 102, "title": "原始类型 (string, number)", "done": true },
-          { "id": 103, "title": "数组与元组", "done": true },
-          { "id": 104, "title": "枚举类型", "done": true },
-          { "id": 105, "title": "any 与 unknown", "done": true }
+          { "id": 101, "title": "环境搭建 & Hello World", "status": "done", "statusText": "已完成" },
+          { "id": 102, "title": "原始类型 (string, number)", "status": "done", "statusText": "已完成" },
+          { "id": 103, "title": "数组与元组", "status": "done", "statusText": "已完成" },
+          { "id": 104, "title": "枚举类型", "status": "done", "statusText": "已完成" },
+          { "id": 105, "title": "any 与 unknown", "status": "done", "statusText": "已完成" }
         ]
       },
       {
         "name": "第二章：对象与接口",
         "items": [
-          { "id": 201, "title": "Interface 基础", "done": false },
-          { "id": 202, "title": "可选属性与只读属性", "done": false },
-          { "id": 203, "title": "类型别名", "done": false },
-          { "id": 204, "title": "对象字面量类型", "done": false }
+          { "id": "201", "title": "Interface 基础", "status": "pending", "statusText": "未学习" },
+          { "id": "202", "title": "可选属性与只读属性", "status": "pending", "statusText": "未学习" },
+          { "id": "203", "title": "类型别名", "status": "pending", "statusText": "未学习" },
+          { "id": "204", "title": "对象字面量类型", "status": "pending", "statusText": "未学习" }
         ]
       }
     ]
@@ -71,30 +71,30 @@
       {
         "name": "第一章：基础类型",
         "items": [
-          { "id": 101, "title": "环境搭建 & Hello World", "done": true },
-          { "id": 102, "title": "原始类型 (string, number)", "done": true },
-          { "id": 103, "title": "数组与元组", "done": true },
-          { "id": 104, "title": "枚举类型", "done": true },
-          { "id": 105, "title": "any 与 unknown", "done": true }
+          { "id": 101, "title": "环境搭建 & Hello World", "status": "done", "statusText": "已完成" },
+          { "id": 102, "title": "原始类型 (string, number)", "status": "done", "statusText": "已完成" },
+          { "id": 103, "title": "数组与元组", "status": "done", "statusText": "已完成" },
+          { "id": 104, "title": "枚举类型", "status": "done", "statusText": "已完成" },
+          { "id": 105, "title": "any 与 unknown", "status": "done", "statusText": "已完成" }
         ]
       },
       {
         "name": "第二章：对象与接口",
         "items": [
-          { "id": 201, "title": "Interface 基础", "done": true },
-          { "id": 202, "title": "可选属性与只读属性", "done": true },
-          { "id": 203, "title": "类型别名", "done": true },
-          { "id": 204, "title": "对象字面量类型", "done": true }
+          { "id": 201, "title": "Interface 基础", "status": "done", "statusText": "已完成" },
+          { "id": 202, "title": "可选属性与只读属性", "status": "done", "statusText": "已完成" },
+          { "id": 203, "title": "类型别名", "status": "done", "statusText": "已完成" },
+          { "id": 204, "title": "对象字面量类型", "status": "done", "statusText": "已完成" }
         ]
       },
       {
         "name": "第三章：函数类型",
         "items": [
-          { "id": 301, "title": "函数参数类型", "done": true },
-          { "id": 302, "title": "箭头函数类型", "done": true },
-          { "id": 303, "title": "可选参数与默认参数", "done": true },
-          { "id": 304, "title": "rest 参数", "done": true },
-          { "id": 305, "title": "函数重载", "done": true }
+          { "id": 301, "title": "函数参数类型", "status": "done", "statusText": "已完成" },
+          { "id": 302, "title": "箭头函数类型", "status": "done", "statusText": "已完成" },
+          { "id": 303, "title": "可选参数与默认参数", "status": "done", "statusText": "已完成" },
+          { "id": 304, "title": "rest 参数", "status": "done", "statusText": "已完成" },
+          { "id": 305, "title": "函数重载", "status": "done", "statusText": "已完成" }
         ]
       }
     ]

@@ -116,13 +116,16 @@ app.get('/api/current-topic', (req, res) => {
             topic.status = 'pending';
         }
 
-        // 展开嵌套的 content 字段为扁平结构
+        // 兼容两种格式：content 嵌套（旧）和扁平结构（新）
+        const content = topic.content || topic;
         const flattenedTopic = {
             id: topic.id,
             title: topic.title,
             status: topic.status,
             note: topic.note,
-            ...topic.content
+            explanation: content.explanation,
+            examples: content.examples,
+            exercise: content.exercise
         };
 
         res.json(flattenedTopic);
